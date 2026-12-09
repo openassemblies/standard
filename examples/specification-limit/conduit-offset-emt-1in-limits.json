@@ -1,0 +1,53 @@
+{
+  "recordId": "https://id.example.org/specification-limits/conduit-offset-emt-1in-limits",
+  "governs": {
+    "recordId": "https://id.example.org/assemblies/conduit-offset-emt-1in",
+    "version": "0.3.1"
+  },
+  "limits": [
+    {
+      "target": {
+        "occurrenceId": "S1",
+        "bend": {
+          "index": 1,
+          "field": "angle"
+        }
+      },
+      "max": {
+        "value": 1,
+        "uom": "DD"
+      },
+      "min": {
+        "value": -1,
+        "uom": "DD"
+      },
+      "definedAsLimit": false,
+      "basis": {
+        "kind": "substituted",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published tolerance table or design, and not a recommendation. An angular tolerance on bend 1 of occurrence S1 (nominal 30 degrees in the governed record): deviations of -1 to +1 degree from the nominal conform."
+      }
+    },
+    {
+      "target": {
+        "occurrenceId": "S1",
+        "bend": {
+          "index": 2,
+          "field": "angle"
+        }
+      },
+      "max": {
+        "value": 31,
+        "uom": "DD"
+      },
+      "min": {
+        "value": 29,
+        "uom": "DD"
+      },
+      "definedAsLimit": true,
+      "basis": {
+        "kind": "substituted",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published tolerance table or design, and not a recommendation. An angular design range on bend 2 of occurrence S1 (nominal 30 degrees in the governed record): a bend angle from 29 to 31 degrees conforms."
+      }
+    }
+  ]
+}

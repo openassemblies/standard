@@ -6,12 +6,11 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const BASE = 'https://openassemblies.org/';
 export const NAME = 'Open Assemblies';
-export const RECORD = 'assembly-record';
-export const NAMESPACE = 'org.openassemblies.assembly-record';
+export const PREFIX = 'org.openassemblies.';
 export const DRAFT7 = 'http://json-schema.org/draft-07/schema#';
 
 // Never part of the served standard: tooling, fixtures, build output. samm/ holds the aspect models the
-// record's files are generated from; build-site serves them, but they are not schemas.
+// records' files are generated from; build-site serves them, but they are not schemas.
 export const NOT_SCHEMAS = new Set(['.git', '.github', 'node_modules', 'examples', 'scripts', 'samm', '_site']);
 
 const walkFiles = (dir) =>
@@ -36,6 +35,13 @@ export const aasFiles = () => filesUnder((rel) => rel.endsWith('.aas.json'));
 
 /** Every SAMM aspect model, as samm/{namespace}/{version}/{Aspect}.ttl. */
 export const sammFiles = () => (existsSync(join(ROOT, 'samm')) ? walkFiles(join(ROOT, 'samm')) : []).filter((rel) => rel.endsWith('.ttl')).sort();
+
+/** The record a path names: {record}/{version}/... or samm/{namespace}/{version}/...; its aspect model namespace. */
+export const recordOf = (rel) => {
+  const parts = rel.split('/');
+  return parts[0] === 'samm' ? (parts[1].startsWith(PREFIX) ? parts[1].slice(PREFIX.length) : null) : parts[0];
+};
+export const namespaceOf = (record) => PREFIX + record;
 
 /** The version a path names: {record}/{version}/... or samm/{namespace}/{version}/...; null for an unversioned path. */
 export function pathVersion(rel) {

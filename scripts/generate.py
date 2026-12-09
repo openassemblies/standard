@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the record's JSON Schema (draft-07) and AAS submodel template from its SAMM aspect model, with the
-Eclipse ESMF SAMM CLI, for every version under samm/{namespace}/{version}/.
+"""Generate each record's JSON Schema (draft-07) and AAS submodel template from its SAMM aspect model, with the
+Eclipse ESMF SAMM CLI, for every record namespace samm/org.openassemblies.{record}/ and every version under it.
 
 The CLI's JSON Schema is put in the standard's form: draft-07, $id at https://openassemblies.org/{record}/{version}/,
-components moved to definitions, and the entities and characteristics named in BINDINGS replaced by $refs to
-the shared definitions at their pinned, versioned URLs. The AAS template is written as the CLI emits it.
+components moved to definitions, the entities and characteristics named in BINDINGS replaced by $refs to
+the shared definitions at their pinned, versioned URLs, and the rules a SAMM model cannot state (RULES, each one
+stated in the description of the entity it applies to) added to that entity. The AAS template is written as the
+CLI emits it.
 
 Usage: python3 scripts/generate.py <samm-cli command...>            write the generated files
        python3 scripts/generate.py --check <samm-cli command...>    exit 1 if a committed file differs
@@ -17,6 +19,7 @@ UNITS = SHARED + "2.0.0/_definitions/units.schema.json"
 CLASSIFICATION = SHARED + "0.1.0/_definitions/classification-ref.schema.json"
 FILE_REFERENCE = SHARED + "0.1.0/_definitions/file-reference.schema.json"
 FLOW_COMMON = SHARED + "0.8.0/flow/flow-common.schema.json"
+RECORD_ID = SHARED + "1.0.0/_definitions/record-id.schema.json"
 BINDINGS = {
     "ClassificationReference": CLASSIFICATION,
     "FileReference": FILE_REFERENCE,
@@ -27,10 +30,17 @@ BINDINGS = {
     "QuantityCharacteristic": UNITS + "#/definitions/quantity",
     "FileReferenceCharacteristic": FILE_REFERENCE,
     "ProductKey": FLOW_COMMON + "#/definitions/productKey",
+    "RecordId": RECORD_ID,
 }
-RECORD = "assembly-record"
-NAMESPACE = "org.openassemblies.assembly-record"
-BASE = "https://openassemblies.org/" + RECORD + "/"
+# Per record: a rule SAMM 2.1 cannot state, added to the generated definition (by its name) of the entity it applies to.
+RULES = {
+    "specification-limit": {
+        "Limit": {"anyOf": [{"required": ["max"]}, {"required": ["min"]}]},
+        "TargetCharacteristic": {"oneOf": [{"required": ["propertyUri"]}, {"required": ["bend"]}]},
+    },
+}
+PREFIX = "org.openassemblies."
+BASE = "https://openassemblies.org/"
 
 
 def run(cli, *args):
@@ -56,7 +66,7 @@ def bound(name):
     return None
 
 
-def shape(raw, schema_id, version, title):
+def shape(raw, schema_id, version, title, rules):
     comps, prefix = components(raw)
     raw.pop("components", None)
     defs = {}
@@ -66,6 +76,8 @@ def shape(raw, schema_id, version, title):
         defs[short] = {"$ref": target} if target else sub
         if not target and sub.get("type") == "object" and "properties" in sub:
             sub.setdefault("additionalProperties", False)
+        if not target and short in rules:
+            sub.update(rules[short])
 
     def rewrite(o):
         if isinstance(o, dict):
@@ -92,13 +104,14 @@ def shape(raw, schema_id, version, title):
 
 def generate(cli, out_dir):
     written = []
-    for version_dir in sorted(glob.glob(os.path.join(ROOT, "samm", NAMESPACE, "*"))):
+    for version_dir in sorted(glob.glob(os.path.join(ROOT, "samm", PREFIX + "*", "*"))):
+        record = os.path.basename(os.path.dirname(version_dir))[len(PREFIX):]
         ttl = glob.glob(os.path.join(version_dir, "*.ttl"))
         if len(ttl) != 1:
             sys.exit(f"{version_dir}: expected one aspect model, found {ttl}")
         ttl = ttl[0]
         version = os.path.basename(version_dir)
-        target = os.path.join(out_dir, RECORD, version)
+        target = os.path.join(out_dir, record, version)
         os.makedirs(target, exist_ok=True)
         run(cli, "aspect", ttl, "validate")
         with tempfile.TemporaryDirectory() as tmp:
@@ -106,10 +119,10 @@ def generate(cli, out_dir):
             run(cli, "aspect", ttl, "to", "schema", "-o", raw_path)
             raw = json.load(open(raw_path))
         title = re.sub(r"(?<!^)(?=[A-Z])", " ", os.path.splitext(os.path.basename(ttl))[0])
-        schema = shape(raw, f"{BASE}{version}/{RECORD}.schema.json", version, title)
-        sp = os.path.join(target, f"{RECORD}.schema.json")
+        schema = shape(raw, f"{BASE}{record}/{version}/{record}.schema.json", version, title, RULES.get(record, {}))
+        sp = os.path.join(target, f"{record}.schema.json")
         open(sp, "w").write(json.dumps(schema, indent=2, ensure_ascii=False) + "\n")
-        ap = os.path.join(target, f"{RECORD}.aas.json")
+        ap = os.path.join(target, f"{record}.aas.json")
         run(cli, "aspect", ttl, "to", "aas", "--format", "json", "-o", ap)
         written += [sp, ap]
     return written

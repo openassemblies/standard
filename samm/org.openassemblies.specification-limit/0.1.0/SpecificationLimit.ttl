@@ -1,0 +1,237 @@
+#######################################################################
+# Open Assemblies -- specification limit, 0.1.0
+# The source of https://openassemblies.org/specification-limit/0.1.0/specification-limit.schema.json
+# and of its AAS submodel template, both generated from this aspect model.
+# Entities and characteristics that are shared definitions -- the record's
+# identifier, the basis of a value, units and quantities -- are bound to them
+# at their pinned versions; see each one's description. The generator adds
+# the two rules its descriptions state: a limit carries max, min or both, and
+# a target names a parameter or a bend, not both.
+#######################################################################
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.1.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.1.0#> .
+@prefix samm-e: <urn:samm:org.eclipse.esmf.samm:entity:2.1.0#> .
+@prefix unit: <urn:samm:org.eclipse.esmf.samm:unit:2.1.0#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:org.openassemblies.specification-limit:0.1.0#> .
+
+:SpecificationLimit a samm:Aspect ;
+   samm:preferredName "Specification limit"@en ;
+   samm:description "The limits a design states on the values of one assembly record: for each value it limits, the occurrence's parameter or bend it applies to, its upper and lower specification limits as quantities in the nominal's own unit, whether they are actual limits or deviations from the nominal (QIF 3.0's DefinedAsLimit), and their basis; and, optionally, the general tolerance class that applies to every value without a limit of its own (Open Assemblies). The record is issued, and revised, by the design release that carries it, apart from the assembly record it governs. Four rules hold across records, and every consumer applies them: a limit's unit is its nominal's unit; when definedAsLimit is true, max is at or above min; a limit's target resolves to the governed record, the occurrence it names in that record, and the parameter or bend it names in that occurrence; and a record holds at most one limit per target."@en ;
+   samm:properties ( :recordId :governs :limits [ samm:property :classRef ; samm:optional true ] ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+# ---- top-level properties -------------------------------------------
+
+:recordId a samm:Property ;
+   samm:preferredName "Record ID"@en ;
+   samm:description "The specification limit record's own identifier: an https URI on a domain its issuer controls, never changed and never reused. A revised set of limits is a new record with its own identifier."@en ;
+   samm:characteristic :RecordId ;
+   samm:exampleValue "https://id.example.org/specification-limits/trapeze-001-limits"^^xsd:anyURI .
+
+:governs a samm:Property ;
+   samm:preferredName "Governs"@en ;
+   samm:description "The assembly record whose values the limits apply to: its identifier and the Open Assemblies assembly-record version it is stated against."@en ;
+   samm:characteristic :GovernedRecordCharacteristic .
+
+:limits a samm:Property ;
+   samm:preferredName "Limits"@en ;
+   samm:description "The limits, one per target. A value with no limit here takes the record's classRef, when the record names one."@en ;
+   samm:characteristic :LimitList .
+
+:classRef a samm:Property ;
+   samm:preferredName "General tolerance class"@en ;
+   samm:description "The general tolerance class that applies to every value of the governed record without a limit of its own in this record, cited as QIF 3.0 cites a standard: organisation, designator, year, and the class within it. A limit on a target overrides the class for that target. The class's values are the cited standard's; they are not restated here."@en ;
+   samm:characteristic :ClassReferenceCharacteristic .
+
+# ---- characteristics ------------------------------------------------
+
+:RecordId a samm:Characteristic ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json."@en ;
+   samm:dataType xsd:anyURI .
+
+:Uri a samm:Characteristic ;
+   samm:dataType xsd:anyURI .
+
+:Text a samm:Characteristic ;
+   samm:dataType xsd:string .
+
+:Flag a samm:Characteristic ;
+   samm:dataType xsd:boolean .
+
+:Decimal a samm:Characteristic ;
+   samm:dataType xsd:decimal .
+
+:UnitOfMeasure a samm:Characteristic ;
+   samm:description "A UN/CEFACT Recommendation 20 common code (bound to the open standard's units definition)."@en ;
+   samm:dataType xsd:string .
+
+:TextList a samm-c:List ;
+   samm:dataType xsd:string .
+
+:BasisKind a samm-c:Enumeration ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "measured" "derived" "default" "substituted" ) .
+
+:Version a samm-c:Trait ;
+   samm:description "A semantic version, major.minor.patch."@en ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^[0-9]+\\.[0-9]+\\.[0-9]+$" ;
+   ] .
+
+:Year a samm-c:Trait ;
+   samm:description "A calendar year, four digits."@en ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^[0-9]{4}$" ;
+   ] .
+
+:BendIndex a samm:Characteristic ;
+   samm:description "A bend's position in its occurrence's bend list, 1 for the first bend."@en ;
+   samm:dataType xsd:positiveInteger .
+
+:BendField a samm-c:Enumeration ;
+   samm:description "The field of a bend a limit applies to."@en ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "angle" ) .
+
+:GovernedRecordCharacteristic a samm:Characteristic ;
+   samm:dataType :GovernedRecord .
+
+:LimitList a samm-c:List ;
+   samm:dataType :Limit .
+
+:TargetCharacteristic a samm:Characteristic ;
+   samm:dataType :Target .
+
+:BendReferenceCharacteristic a samm:Characteristic ;
+   samm:dataType :BendReference .
+
+:ClassReferenceCharacteristic a samm:Characteristic ;
+   samm:dataType :ClassReference .
+
+:QuantityCharacteristic a samm:Characteristic ;
+   samm:dataType :Quantity .
+
+:BasisCharacteristic a samm:Characteristic ;
+   samm:dataType :Basis .
+
+# ---- entities -------------------------------------------------------
+
+:GovernedRecord a samm:Entity ;
+   samm:description "The assembly record a specification limit record governs."@en ;
+   samm:properties ( :governedRecordId :version ) .
+
+:governedRecordId a samm:Property ;
+   samm:payloadName "recordId" ;
+   samm:description "The governed assembly record's identifier: its materialDefinitionId."@en ;
+   samm:characteristic :Uri ;
+   samm:exampleValue "https://id.example.org/assemblies/trapeze-001"^^xsd:anyURI .
+
+:version a samm:Property ;
+   samm:description "The Open Assemblies assembly-record version the governed record is stated against, such as 0.5.0."@en ;
+   samm:characteristic :Version ;
+   samm:exampleValue "0.5.0" .
+
+:Limit a samm:Entity ;
+   samm:description "One limit on one value of the governed record, after QIF 3.0's linear and angular tolerances: a target, max, min or both, whether they are actual limits or deviations from the nominal, and their basis. A limit carries max, min or both; one bound alone is a one-sided limit. Both bounds are stated in the nominal's own unit."@en ;
+   samm:properties ( :target [ samm:property :max ; samm:optional true ] [ samm:property :min ; samm:optional true ] :definedAsLimit :basis ) .
+
+:target a samm:Property ;
+   samm:description "The value the limit applies to."@en ;
+   samm:characteristic :TargetCharacteristic .
+
+:max a samm:Property ;
+   samm:preferredName "Maximum"@en ;
+   samm:description "The upper specification limit, in the nominal's own unit: the largest value that conforms when definedAsLimit is true, the largest deviation above the nominal that conforms when it is false."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:min a samm:Property ;
+   samm:preferredName "Minimum"@en ;
+   samm:description "The lower specification limit, in the nominal's own unit: the smallest value that conforms when definedAsLimit is true, the deviation from the nominal (negative below it) that conforms when it is false."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:definedAsLimit a samm:Property ;
+   samm:preferredName "Defined as limit"@en ;
+   samm:description "As QIF 3.0's DefinedAsLimit: true, max and min are actual limits on the value, a design range; false, they are deviations from the nominal the governed record states, a tolerance, and either may be negative."@en ;
+   samm:characteristic :Flag .
+
+:Target a samm:Entity ;
+   samm:description "A value of the governed record: an occurrence, by its occurrenceId, and either one of its parameters, by propertyUri, or one of its bends, by index and field. A target names a parameter or a bend, not both."@en ;
+   samm:properties ( :occurrenceId [ samm:property :propertyUri ; samm:optional true ] [ samm:property :bend ; samm:optional true ] ) .
+
+:occurrenceId a samm:Property ;
+   samm:description "The occurrence's identifier in the governed record."@en ;
+   samm:characteristic :Text .
+
+:propertyUri a samm:Property ;
+   samm:description "The published property URI of the occurrence's parameter the limit applies to."@en ;
+   samm:characteristic :Uri .
+
+:bend a samm:Property ;
+   samm:description "The occurrence's bend the limit applies to, and the field of the bend."@en ;
+   samm:characteristic :BendReferenceCharacteristic .
+
+:BendReference a samm:Entity ;
+   samm:description "One bend of an occurrence, by its position in the occurrence's bend list, and the field of the bend the limit applies to."@en ;
+   samm:properties ( :index :field ) .
+
+:index a samm:Property ;
+   samm:characteristic :BendIndex .
+
+:field a samm:Property ;
+   samm:characteristic :BendField .
+
+:ClassReference a samm:Entity ;
+   samm:description "A general tolerance class in a published standard, cited by organisation, designator and year as QIF 3.0 cites a standard, and the class within it."@en ;
+   samm:properties ( :organization :designator :year :toleranceClass ) .
+
+:organization a samm:Property ;
+   samm:description "The organisation that publishes the standard, such as ISO."@en ;
+   samm:characteristic :Text .
+
+:designator a samm:Property ;
+   samm:description "The standard's designator as its publisher states it."@en ;
+   samm:characteristic :Text .
+
+:year a samm:Property ;
+   samm:description "The year of the edition cited."@en ;
+   samm:characteristic :Year .
+
+:toleranceClass a samm:Property ;
+   samm:payloadName "class" ;
+   samm:description "The tolerance class within the standard, as the standard names it."@en ;
+   samm:characteristic :Text .
+
+:basis a samm:Property ;
+   samm:characteristic :BasisCharacteristic .
+
+:Basis a samm:Entity ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/0.8.0/flow/flow-common.schema.json#/definitions/basis."@en ;
+   samm:properties ( :kind [ samm:property :eventIds ; samm:optional true ] [ samm:property :method ; samm:optional true ] [ samm:property :source ; samm:optional true ] ) .
+
+:kind a samm:Property ;
+   samm:characteristic :BasisKind .
+
+:eventIds a samm:Property ;
+   samm:characteristic :TextList .
+
+:method a samm:Property ;
+   samm:characteristic :Text .
+
+:source a samm:Property ;
+   samm:characteristic :Text .
+
+:Quantity a samm:Entity ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/2.0.0/_definitions/units.schema.json#/definitions/quantity."@en ;
+   samm:properties ( :quantityValue :uom ) .
+
+:quantityValue a samm:Property ;
+   samm:characteristic :Decimal .
+
+:uom a samm:Property ;
+   samm:characteristic :UnitOfMeasure .

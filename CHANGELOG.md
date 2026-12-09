@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0
+
+`specification-limit` 0.1.0, a new record: the limits a design states on the values of one assembly record, issued by the design release that carries it, apart from the record it governs. `assembly-record` is unchanged.
+
+- `recordId`, the record's own identifier, and `governs`, the assembly record it applies to (its `materialDefinitionId` and the assembly-record version it is stated against).
+- `limits`, each with a `target` (an occurrence, and one of its parameters by `propertyUri` or one of its bends by `index` and `field`), `max`, `min` or both as quantities in the nominal's unit, `definedAsLimit` (QIF 3.0's DefinedAsLimit: true, actual limits; false, deviations from the nominal) and a `basis`. The schema refuses a limit with neither `max` nor `min`, and a target that names both a parameter and a bend, or neither.
+- `classRef`, optional: a general tolerance class by organisation, designator, year and class, applying to every value without a limit of its own.
+- The four rules consumers apply across records (the limit's unit is its nominal's; `max` at or above `min` when `definedAsLimit` is true; the target resolves; one limit per target), and how a design release carries the record (a file entry with role `other` and format `specification-limit-0.1.0`), are stated in the README.
+
+Two examples: the trapeze hanger's rod cut lengths with a tolerance and a design range, and the conduit offset's bend angles with an angular tolerance and an angular design range. Every figure in them is sample data, chosen to show the shape and marked as such in its basis; none is taken from a published tolerance table. The record's identifier refers to the shared record identifier definition, now pinned at `https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json`.
+
+## 0.5.0
+
+`assembly-record` 0.5.0, additive: every 0.4.0 record is a valid 0.5.0 record. An occurrence can name the physical item that fills it:
+
+- An occurrence's `identity`: the item's IEC 61406 identification link, the AAS globalAssetId it resolves to, and its serial number and lot, in the same shape as the record's own `identity`. It is present once an item is assigned to the occurrence, as when a kit is packed and each item carries its tag, and absent on an assembly type, whose occurrences are positions in a design.
+
+The trapeze hanger example now names the tag of each packed item (the channel, both rods and both anchors) on the occurrence it fills, and is stated against 0.5.0.
+
 ## 0.4.0
 
 `assembly-record` 0.4.0, additive: every 0.3.1 record is a valid 0.4.0 record. An assembly type can now state itself as a system type built on a host, as IFC states a wall type with its material layer set:

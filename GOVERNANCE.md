@@ -16,7 +16,7 @@ Stewardship is designed to be handed on. The standard carries nothing that belon
 
 ## What is in scope
 
-The assembly record: what an assembly is made of, where each part sits in it and how a bent part is bent, how it is identified and classified, the values of its properties with their basis, the job that produced it, and the files it is made from. The record names the published standards it relates to (ISA-95, IEC 61406, the IDTA submodel templates, IFC, ETIM, UN/CEFACT Recommendation 20) by identifier.
+The assembly record: what an assembly is made of, where each part sits in it and how a bent part is bent, how it is identified and classified, the values of its properties with their basis, the job that produced it, and the files it is made from. The specification limit record: the limits a design states on an assembly record's values. The record names the published standards it relates to (ISA-95, IEC 61406, the IDTA submodel templates, IFC, ETIM, UN/CEFACT Recommendation 20) by identifier.
 
 Not in scope: any tool, platform or product; how any one party designs, prices, schedules or decides.
 
@@ -29,7 +29,7 @@ Not in scope: any tool, platform or product; how any one party designs, prices, 
 
 ## Versions
 
-- The **record** carries a semantic version, named in its aspect model's URN and in its served path. A version, once published, never changes: new content is a new version at a new path, and every published version stays served.
+- Each **record** carries a semantic version, named in its aspect model's URN and in its served path. A version, once published, never changes: new content is a new version at a new path, and every published version stays served.
 - A **release** is a git tag `vX.Y.Z` on the default branch. The served site is rebuilt from the default branch on every merge.
 
 ## Licence, name and mark

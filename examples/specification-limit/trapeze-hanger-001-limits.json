@@ -1,0 +1,47 @@
+{
+  "recordId": "https://id.example.org/specification-limits/trapeze-hanger-001-limits",
+  "governs": {
+    "recordId": "https://id.example.org/assemblies/trapeze-hanger-001",
+    "version": "0.5.0"
+  },
+  "limits": [
+    {
+      "target": {
+        "occurrenceId": "R1",
+        "propertyUri": "https://identifier.buildingsmart.org/uri/etim/etim/10.1/prop/EF001438"
+      },
+      "max": {
+        "value": 1,
+        "uom": "MMT"
+      },
+      "min": {
+        "value": -1,
+        "uom": "MMT"
+      },
+      "definedAsLimit": false,
+      "basis": {
+        "kind": "substituted",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published tolerance table or design, and not a recommendation. A tolerance on rod R1's cut length (nominal 428 mm in the governed record): deviations of -1 mm to +1 mm from the nominal conform."
+      }
+    },
+    {
+      "target": {
+        "occurrenceId": "R2",
+        "propertyUri": "https://identifier.buildingsmart.org/uri/etim/etim/10.1/prop/EF001438"
+      },
+      "max": {
+        "value": 431,
+        "uom": "MMT"
+      },
+      "min": {
+        "value": 426,
+        "uom": "MMT"
+      },
+      "definedAsLimit": true,
+      "basis": {
+        "kind": "substituted",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published tolerance table or design, and not a recommendation. A design range on rod R2's cut length (nominal 428 mm in the governed record): a cut length from 426 mm to 431 mm conforms."
+      }
+    }
+  ]
+}
