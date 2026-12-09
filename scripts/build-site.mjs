@@ -1,9 +1,9 @@
-// Stages what https://openassemblies.org/ serves: every version of the record's schema at the path its $id names, its AAS
+// Stages what https://openassemblies.org/ serves: every version of each record's schema at the path its $id names, its AAS
 // submodel template beside it, the aspect model it is generated from at samm/{namespace}/{version}/, an
 // index.json listing them, an index.html for people, and nothing else.
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { BASE, NAME, NAMESPACE, RECORD, ROOT, aasFiles, canonical, idOf, load, pathVersion, sammFiles, schemaFiles } from './lib.mjs';
+import { BASE, NAME, ROOT, aasFiles, canonical, idOf, load, namespaceOf, pathVersion, recordOf, sammFiles, schemaFiles } from './lib.mjs';
 import { publishedVersions } from './versions.mjs';
 
 const SITE = join(ROOT, '_site');
@@ -27,17 +27,18 @@ const entries = files
   .map((rel) => {
     const s = load(rel);
     const v = pathVersion(rel);
-    const model = samm.find((t) => t.startsWith(`samm/${NAMESPACE}/${v}/`));
+    const record = recordOf(rel);
+    const model = samm.find((t) => t.startsWith(`samm/${namespaceOf(record)}/${v}/`));
     return {
       $id: idOf(rel),
       title: s.title,
       version: s.version,
       maturity: semver(s.version, '1.0.0') < 0 ? 'draft' : 'stable',
-      aasTemplate: idOf(`${RECORD}/${v}/${RECORD}.aas.json`),
+      aasTemplate: idOf(`${record}/${v}/${record}.aas.json`),
       aspectModel: { urn: s['x-samm-aspect-model-urn'].split('#')[0], url: idOf(model) },
     };
   })
-  .sort((a, b) => semver(b.version, a.version));
+  .sort((a, b) => a.$id.split('/')[3].localeCompare(b.$id.split('/')[3]) || semver(b.version, a.version));
 const repository = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 const shared = load('references.json').documents.filter((d) => d.id === d.url).map((d) => d.url);
 

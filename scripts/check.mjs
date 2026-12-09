@@ -6,7 +6,7 @@ import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { BASE, DRAFT7, NAMESPACE, RECORD, ROOT, aasFiles, canonical, idOf, load, pathVersion, read, relOf, sammFiles, schemaFiles } from './lib.mjs';
+import { BASE, DRAFT7, ROOT, aasFiles, canonical, idOf, load, namespaceOf, pathVersion, read, recordOf, relOf, sammFiles, schemaFiles } from './lib.mjs';
 import { references } from './references.mjs';
 import { publishedVersions } from './versions.mjs';
 
@@ -42,17 +42,20 @@ for (const rel of files) {
   if (!/^\d+\.\d+\.\d+$/.test(s.version || '')) fail(rel, 'version must be semver');
   if (!s.title || !s.description) fail(rel, 'title and description are required');
   const v = pathVersion(rel);
-  if (rel !== `${RECORD}/${v}/${RECORD}.schema.json`) fail(rel, `a schema of this standard lives at ${RECORD}/{version}/${RECORD}.schema.json`);
+  const RECORD = recordOf(rel);
+  const NAMESPACE = namespaceOf(RECORD);
+  if (rel !== `${RECORD}/${v}/${RECORD}.schema.json`) fail(rel, `a schema of this standard lives at {record}/{version}/{record}.schema.json`);
   if (v !== s.version) fail(rel, `version ${s.version} differs from the version its path names (${v})`);
   if (!String(s['x-samm-aspect-model-urn'] || '').startsWith(`urn:samm:${NAMESPACE}:${s.version}#`)) fail(rel, `is not generated from urn:samm:${NAMESPACE}:${s.version}`);
   if (!existsSync(join(ROOT, `${RECORD}/${v}/${RECORD}.aas.json`))) fail(rel, 'has no AAS submodel template beside it');
   if (!sammFiles().some((t) => t.startsWith(`samm/${NAMESPACE}/${v}/`))) fail(rel, `has no aspect model at samm/${NAMESPACE}/${v}/`);
 }
-for (const t of sammFiles()) if (!files.includes(`${RECORD}/${pathVersion(t)}/${RECORD}.schema.json`)) fail(t, 'an aspect model with no generated schema');
+for (const t of sammFiles()) if (!files.includes(`${recordOf(t)}/${pathVersion(t)}/${recordOf(t)}.schema.json`)) fail(t, 'an aspect model with no generated schema');
 for (const a of aasFiles()) {
   try {
     const aas = load(a);
-    if (!JSON.stringify(aas).includes(`urn:samm:${NAMESPACE}:${pathVersion(a)}#`)) fail(a, `does not name urn:samm:${NAMESPACE}:${pathVersion(a)}`);
+    const urn = `urn:samm:${namespaceOf(recordOf(a))}:${pathVersion(a)}`;
+    if (!JSON.stringify(aas).includes(`${urn}#`)) fail(a, `does not name ${urn}`);
   } catch (e) {
     fail(a, `is not JSON: ${e.message}`);
   }
@@ -162,6 +165,26 @@ for (const { example } of manifest) if (existsSync(join(ROOT, example))) for (co
     ['a quantity without its unit', recordProblems({ hasPart: [{ materialDefinitionId: 'https://example.org/x', quantity: 2 }] })],
   ];
   for (const [what, found] of seeded) if (!found.length) fail('scripts/check.mjs', `accepts ${what}`);
+}
+
+// 4c. Each specification limit schema refuses what its record cannot carry, proven on seeded defects made from its
+// first example: a limit with neither max nor min (a value with no limit of its own takes the record's classRef),
+// a quantity without its unit, a classRef without its year, and a target naming both a parameter and a bend, or neither.
+for (const schema of files.filter((rel) => recordOf(rel) === 'specification-limit' && !uncompiled.has(rel))) {
+  const example = manifest.find((e) => e.schema === schema && existsSync(join(ROOT, e.example)));
+  if (!example) continue;
+  const v = ajv.getSchema(idOf(schema));
+  const seed = (change) => { const doc = load(example.example); change(doc); return doc; };
+  if (!v(seed(() => {}))) continue; // its example's own failure is reported in 4
+  const seeded = [
+    ['a limit with neither max nor min, in a record with no classRef', seed((d) => { delete d.classRef; delete d.limits[0].max; delete d.limits[0].min; })],
+    ['a limit with neither max nor min, in a record with a classRef', seed((d) => { d.classRef = { organization: 'ISO', designator: 'X', year: '2000', class: 'x' }; delete d.limits[0].max; delete d.limits[0].min; })],
+    ['a quantity without its unit', seed((d) => { delete d.limits[0].max.uom; })],
+    ['a classRef without its year', seed((d) => { d.classRef = { organization: 'ISO', designator: 'X', class: 'x' }; })],
+    ['a target naming both a parameter and a bend', seed((d) => { d.limits[0].target = { occurrenceId: 'X', propertyUri: 'https://example.org/p', bend: { index: 1, field: 'angle' } }; })],
+    ['a target naming neither a parameter nor a bend', seed((d) => { d.limits[0].target = { occurrenceId: 'X' }; })],
+  ];
+  for (const [what, doc] of seeded) if (v(doc)) fail(schema, `accepts ${what}`);
 }
 
 // 5. Public text names the standard and the published standards it relates to, nothing internal to any steward.

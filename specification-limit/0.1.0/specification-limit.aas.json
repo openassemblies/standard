@@ -1,0 +1,1595 @@
+{
+  "assetAdministrationShells" : [ {
+    "modelType" : "AssetAdministrationShell",
+    "assetInformation" : {
+      "assetKind" : "Type",
+      "globalAssetId" : "urn:samm:org.openassemblies.specification-limit:0.1.0#SpecificationLimit"
+    },
+    "submodels" : [ {
+      "keys" : [ {
+        "type" : "Submodel",
+        "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#SpecificationLimit/submodel"
+      } ],
+      "type" : "ModelReference"
+    } ],
+    "administration" : { },
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#SpecificationLimit",
+    "description" : [ {
+      "language" : "en",
+      "text" : "defaultAdminShell"
+    } ],
+    "idShort" : "defaultAdminShell"
+  } ],
+  "conceptDescriptions" : [ {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The limits a design states on the values of one assembly record: for each value it limits, the occurrence's parameter or bend it applies to, its upper and lower specification limits as quantities in the nominal's own unit, whether they are actual limits or deviations from the nominal (QIF 3.0's DefinedAsLimit), and their basis; and, optionally, the general tolerance class that applies to every value without a limit of its own (Open Assemblies). The record is issued, and revised, by the design release that carries it, apart from the assembly record it governs. Four rules hold across records, and every consumer applies them: a limit's unit is its nominal's unit; when definedAsLimit is true, max is at or above min; a limit's target resolves to the governed record, the occurrence it names in that record, and the parameter or bend it names in that occurrence; and a record holds at most one limit per target."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Specification limit"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#SpecificationLimit",
+    "category" : "APPLICATION_CLASS",
+    "description" : [ {
+      "language" : "en",
+      "text" : "The limits a design states on the values of one assembly record: for each value it limits, the occurrence's parameter or bend it applies to, its upper and lower specification limits as quantities in the nominal's own unit, whether they are actual limits or deviations from the nominal (QIF 3.0's DefinedAsLimit), and their basis; and, optionally, the general tolerance class that applies to every value without a limit of its own (Open Assemblies). The record is issued, and revised, by the design release that carries it, apart from the assembly record it governs. Four rules hold across records, and every consumer applies them: a limit's unit is its nominal's unit; when definedAsLimit is true, max is at or above min; a limit's target resolves to the governed record, the occurrence it names in that record, and the parameter or bend it names in that occurrence; and a record holds at most one limit per target."
+    } ],
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Specification limit"
+    } ],
+    "idShort" : "SpecificationLimit"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The specification limit record's own identifier: an https URI on a domain its issuer controls, never changed and never reused. A revised set of limits is a new record with its own identifier."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Record ID"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#recordId",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Record ID"
+    } ],
+    "idShort" : "recordId"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The governed assembly record's identifier: its materialDefinitionId."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "governedRecordId"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#governedRecordId",
+    "idShort" : "governedRecordId"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The Open Assemblies assembly-record version the governed record is stated against, such as 0.5.0."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "version"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#version",
+    "idShort" : "version"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The assembly record whose values the limits apply to: its identifier and the Open Assemblies assembly-record version it is stated against."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Governs"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#governs",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Governs"
+    } ],
+    "idShort" : "governs"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The occurrence's identifier in the governed record."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "occurrenceId"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#occurrenceId",
+    "idShort" : "occurrenceId"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The published property URI of the occurrence's parameter the limit applies to."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "propertyUri"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#propertyUri",
+    "idShort" : "propertyUri"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "INTEGER_COUNT",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "index"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "index"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#index",
+    "idShort" : "index"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "field"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "field"
+        } ],
+        "valueList" : {
+          "valueReferencePairs" : [ {
+            "value" : "angle",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#BendField:_angle49387897"
+              } ],
+              "type" : "ModelReference"
+            }
+          } ]
+        }
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#field",
+    "idShort" : "field"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The occurrence's bend the limit applies to, and the field of the bend."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "bend"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#bend",
+    "idShort" : "bend"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The value the limit applies to."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "target"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#target",
+    "idShort" : "target"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "INTEGER_MEASURE",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "quantityValue"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "quantityValue"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#quantityValue",
+    "idShort" : "quantityValue"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "uom"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "uom"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#uom",
+    "idShort" : "uom"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The upper specification limit, in the nominal's own unit: the largest value that conforms when definedAsLimit is true, the largest deviation above the nominal that conforms when it is false."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Maximum"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#max",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Maximum"
+    } ],
+    "idShort" : "max"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The lower specification limit, in the nominal's own unit: the smallest value that conforms when definedAsLimit is true, the deviation from the nominal (negative below it) that conforms when it is false."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Minimum"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#min",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Minimum"
+    } ],
+    "idShort" : "min"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "BOOLEAN",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "As QIF 3.0's DefinedAsLimit: true, max and min are actual limits on the value, a design range; false, they are deviations from the nominal the governed record states, a tolerance, and either may be negative."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Defined as limit"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#definedAsLimit",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Defined as limit"
+    } ],
+    "idShort" : "definedAsLimit"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "kind"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "kind"
+        } ],
+        "valueList" : {
+          "valueReferencePairs" : [ {
+            "value" : "measured",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#BasisKind:_measured6a5cc68c"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "derived",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#BasisKind:_derived08f0be88"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "default",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#BasisKind:_default37a8eec1"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "substituted",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#BasisKind:_substituted40961b2f"
+              } ],
+              "type" : "ModelReference"
+            }
+          } ]
+        }
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#kind",
+    "idShort" : "kind"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "eventIds"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "eventIds"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#eventIds",
+    "idShort" : "eventIds"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "method"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "method"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#method",
+    "idShort" : "method"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "source"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "source"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#source",
+    "idShort" : "source"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "basis"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "basis"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#basis",
+    "idShort" : "basis"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The limits, one per target. A value with no limit here takes the record's classRef, when the record names one."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Limits"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#limits",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Limits"
+    } ],
+    "idShort" : "limits"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The organisation that publishes the standard, such as ISO."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "organization"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#organization",
+    "idShort" : "organization"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The standard's designator as its publisher states it."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "designator"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#designator",
+    "idShort" : "designator"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The year of the edition cited."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "year"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#year",
+    "idShort" : "year"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The tolerance class within the standard, as the standard names it."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "toleranceClass"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#toleranceClass",
+    "idShort" : "toleranceClass"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The general tolerance class that applies to every value of the governed record without a limit of its own in this record, cited as QIF 3.0 cites a standard: organisation, designator, year, and the class within it. A limit on a target overrides the class for that target. The class's values are the cited standard's; they are not restated here."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "General tolerance class"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#classRef",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "General tolerance class"
+    } ],
+    "idShort" : "classRef"
+  } ],
+  "submodels" : [ {
+    "modelType" : "Submodel",
+    "kind" : "Template",
+    "semanticId" : {
+      "keys" : [ {
+        "type" : "GlobalReference",
+        "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#SpecificationLimit"
+      } ],
+      "type" : "ExternalReference"
+    },
+    "administration" : { },
+    "id" : "urn:samm:org.openassemblies.specification-limit:0.1.0#SpecificationLimit/submodel",
+    "description" : [ {
+      "language" : "en",
+      "text" : "The limits a design states on the values of one assembly record: for each value it limits, the occurrence's parameter or bend it applies to, its upper and lower specification limits as quantities in the nominal's own unit, whether they are actual limits or deviations from the nominal (QIF 3.0's DefinedAsLimit), and their basis; and, optionally, the general tolerance class that applies to every value without a limit of its own (Open Assemblies). The record is issued, and revised, by the design release that carries it, apart from the assembly record it governs. Four rules hold across records, and every consumer applies them: a limit's unit is its nominal's unit; when definedAsLimit is true, max is at or above min; a limit's target resolves to the governed record, the occurrence it names in that record, and the parameter or bend it names in that occurrence; and a record holds at most one limit per target."
+    } ],
+    "idShort" : "SpecificationLimit",
+    "submodelElements" : [ {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#recordId"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "value" : "https://id.example.org/specification-limits/trapeze-001-limits",
+      "valueType" : "xs:anyURI",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      }, {
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/ExampleValue",
+        "value" : "https://id.example.org/specification-limits/trapeze-001-limits",
+        "valueType" : "xs:string"
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Record ID"
+      } ],
+      "idShort" : "recordId"
+    }, {
+      "modelType" : "SubmodelElementCollection",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#GovernedRecord"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      }, {
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/ExampleValue",
+        "value" : "0.5.0",
+        "valueType" : "xs:string"
+      } ],
+      "description" : [ {
+        "language" : "en",
+        "text" : "The assembly record whose values the limits apply to: its identifier and the Open Assemblies assembly-record version it is stated against."
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Governs"
+      } ],
+      "idShort" : "governs",
+      "value" : [ {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#governedRecordId"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "value" : "https://id.example.org/assemblies/trapeze-001",
+        "valueType" : "xs:anyURI",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        }, {
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/ExampleValue",
+          "value" : "https://id.example.org/assemblies/trapeze-001",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "recordId"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#version"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "value" : "0.5.0",
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        }, {
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/ExampleValue",
+          "value" : "0.5.0",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "version"
+      } ]
+    }, {
+      "modelType" : "SubmodelElementList",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#limits"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "OneToMany",
+        "valueType" : "xs:string"
+      } ],
+      "description" : [ {
+        "language" : "en",
+        "text" : "The limits, one per target. A value with no limit here takes the record's classRef, when the record names one."
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Limits"
+      } ],
+      "idShort" : "limits",
+      "orderRelevant" : false,
+      "semanticIdListElement" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#Limit"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "typeValueListElement" : "SubmodelElementCollection",
+      "value" : [ {
+        "modelType" : "SubmodelElementCollection",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#Limit"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "description" : [ {
+          "language" : "en",
+          "text" : "The limits, one per target. A value with no limit here takes the record's classRef, when the record names one."
+        } ],
+        "displayName" : [ {
+          "language" : "en",
+          "text" : "Limits"
+        } ],
+        "value" : [ {
+          "modelType" : "SubmodelElementCollection",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#Target"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "description" : [ {
+            "language" : "en",
+            "text" : "The value the limit applies to."
+          } ],
+          "idShort" : "target",
+          "value" : [ {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#occurrenceId"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:string",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "One",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "occurrenceId"
+          }, {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#propertyUri"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:anyURI",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "ZeroToOne",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "propertyUri"
+          }, {
+            "modelType" : "SubmodelElementCollection",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#BendReference"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "ZeroToOne",
+              "valueType" : "xs:string"
+            } ],
+            "description" : [ {
+              "language" : "en",
+              "text" : "The occurrence's bend the limit applies to, and the field of the bend."
+            } ],
+            "idShort" : "bend",
+            "value" : [ {
+              "modelType" : "Property",
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#index"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "valueType" : "xs:positiveInteger",
+              "qualifiers" : [ {
+                "semanticId" : {
+                  "keys" : [ {
+                    "type" : "GlobalReference",
+                    "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                  } ],
+                  "type" : "ExternalReference"
+                },
+                "kind" : "TemplateQualifier",
+                "type" : "SMT/Cardinality",
+                "value" : "One",
+                "valueType" : "xs:string"
+              } ],
+              "idShort" : "index"
+            }, {
+              "modelType" : "Property",
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#field"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "valueType" : "xs:string",
+              "qualifiers" : [ {
+                "semanticId" : {
+                  "keys" : [ {
+                    "type" : "GlobalReference",
+                    "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                  } ],
+                  "type" : "ExternalReference"
+                },
+                "kind" : "TemplateQualifier",
+                "type" : "SMT/Cardinality",
+                "value" : "One",
+                "valueType" : "xs:string"
+              } ],
+              "idShort" : "field"
+            } ]
+          } ]
+        }, {
+          "modelType" : "SubmodelElementCollection",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#Quantity"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToOne",
+            "valueType" : "xs:string"
+          } ],
+          "description" : [ {
+            "language" : "en",
+            "text" : "The upper specification limit, in the nominal's own unit: the largest value that conforms when definedAsLimit is true, the largest deviation above the nominal that conforms when it is false."
+          } ],
+          "displayName" : [ {
+            "language" : "en",
+            "text" : "Maximum"
+          } ],
+          "idShort" : "max",
+          "value" : [ {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#quantityValue"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:decimal",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "One",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "quantityValue"
+          }, {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#uom"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:string",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "One",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "uom"
+          } ]
+        }, {
+          "modelType" : "SubmodelElementCollection",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#Quantity"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToOne",
+            "valueType" : "xs:string"
+          } ],
+          "description" : [ {
+            "language" : "en",
+            "text" : "The lower specification limit, in the nominal's own unit: the smallest value that conforms when definedAsLimit is true, the deviation from the nominal (negative below it) that conforms when it is false."
+          } ],
+          "displayName" : [ {
+            "language" : "en",
+            "text" : "Minimum"
+          } ],
+          "idShort" : "min",
+          "value" : [ {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#quantityValue"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:decimal",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "One",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "quantityValue"
+          }, {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#uom"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:string",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "One",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "uom"
+          } ]
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#definedAsLimit"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:boolean",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "displayName" : [ {
+            "language" : "en",
+            "text" : "Defined as limit"
+          } ],
+          "idShort" : "definedAsLimit"
+        }, {
+          "modelType" : "SubmodelElementCollection",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#Basis"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "basis",
+          "value" : [ {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#kind"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:string",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "One",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "kind"
+          }, {
+            "modelType" : "SubmodelElementList",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#eventIds"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "ZeroToMany",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "eventIds",
+            "orderRelevant" : false,
+            "typeValueListElement" : "SubmodelElementCollection",
+            "value" : [ {
+              "modelType" : "Property",
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#eventIds"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "valueType" : "xs:string"
+            } ]
+          }, {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#method"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:string",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "ZeroToOne",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "method"
+          }, {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#source"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:string",
+            "qualifiers" : [ {
+              "semanticId" : {
+                "keys" : [ {
+                  "type" : "GlobalReference",
+                  "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+                } ],
+                "type" : "ExternalReference"
+              },
+              "kind" : "TemplateQualifier",
+              "type" : "SMT/Cardinality",
+              "value" : "ZeroToOne",
+              "valueType" : "xs:string"
+            } ],
+            "idShort" : "source"
+          } ]
+        } ]
+      } ]
+    }, {
+      "modelType" : "SubmodelElementCollection",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#ClassReference"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "ZeroToOne",
+        "valueType" : "xs:string"
+      } ],
+      "description" : [ {
+        "language" : "en",
+        "text" : "The general tolerance class that applies to every value of the governed record without a limit of its own in this record, cited as QIF 3.0 cites a standard: organisation, designator, year, and the class within it. A limit on a target overrides the class for that target. The class's values are the cited standard's; they are not restated here."
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "General tolerance class"
+      } ],
+      "idShort" : "classRef",
+      "value" : [ {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#organization"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "organization"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#designator"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "designator"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#year"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "year"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.specification-limit:0.1.0#toleranceClass"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "class"
+      } ]
+    } ]
+  } ]
+}

@@ -50,6 +50,11 @@
               0
             ],
             "unit": "MMT"
+          },
+          "identity": {
+            "assetKind": "Instance",
+            "serialNumber": "SN-000001-C1",
+            "lot": "LOT-STRUT-41-A"
           }
         }
       ]
@@ -98,7 +103,12 @@
                 "source": "slab soffit 348.6 mm above the channel top, read from the host building model"
               }
             }
-          ]
+          ],
+          "identity": {
+            "assetKind": "Instance",
+            "serialNumber": "SN-000001-R1",
+            "lot": "LOT-ROD-M10-A"
+          }
         },
         {
           "occurrenceId": "R2",
@@ -133,7 +143,12 @@
                 "source": "slab soffit 348.6 mm above the channel top, read from the host building model"
               }
             }
-          ]
+          ],
+          "identity": {
+            "assetKind": "Instance",
+            "serialNumber": "SN-000001-R2",
+            "lot": "LOT-ROD-M10-A"
+          }
         }
       ]
     },
@@ -167,6 +182,11 @@
               0
             ],
             "unit": "MMT"
+          },
+          "identity": {
+            "assetKind": "Instance",
+            "serialNumber": "SN-000001-A1",
+            "lot": "LOT-ANCHOR-M10-A"
           }
         },
         {
@@ -188,6 +208,11 @@
               0
             ],
             "unit": "MMT"
+          },
+          "identity": {
+            "assetKind": "Instance",
+            "serialNumber": "SN-000001-A2",
+            "lot": "LOT-ANCHOR-M10-A"
           }
         }
       ]
@@ -222,7 +247,8 @@
     "illustrative": true,
     "sources": [
       "assembly frame: origin at the channel's top-face centre, +Z up, +X along the channel; rods at x -100/+100 mm, the anchor face at the slab soffit",
-      "cut length: from 10 mm below the lower nut (z -64.4 mm) to 15 mm into the anchor (z 363.6 mm)"
+      "cut length: from 10 mm below the lower nut (z -64.4 mm) to 15 mm into the anchor (z 363.6 mm)",
+      "item identity: each packed item's tag on the occurrence it fills (0.5.0); illustrative serials and lots"
     ]
   }
 }

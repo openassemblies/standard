@@ -23,6 +23,11 @@
       "sha256": "5e40ce04995621c1f8478484eeb93233b9b3eb3b326ebbe3cb18e73109e1e7c2"
     },
     {
+      "id": "https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json",
+      "url": "https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json",
+      "sha256": "9a9c0936ac49a9bf35072e4a0dca1436e1f06cec658ff403bbd69ae0fe4f66b1"
+    },
+    {
       "id": "https://schemas.ectropy.ai/_definitions/provenance.schema.json",
       "url": "https://schemas.ectropy.ai/v/0.2.0/_definitions/provenance.schema.json",
       "sha256": "77c325f20a2c20c289a81a5a85847f3947be386d079a04496e548e35caa099ab"

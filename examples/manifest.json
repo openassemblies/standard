@@ -6,11 +6,19 @@
     },
     {
       "example": "examples/assembly-record/trapeze-hanger-001.json",
-      "schema": "assembly-record/0.3.1/assembly-record.schema.json"
+      "schema": "assembly-record/0.5.0/assembly-record.schema.json"
     },
     {
       "example": "examples/assembly-record/partition-1hr-steel-stud-type-x.json",
       "schema": "assembly-record/0.4.0/assembly-record.schema.json"
+    },
+    {
+      "example": "examples/specification-limit/trapeze-hanger-001-limits.json",
+      "schema": "specification-limit/0.1.0/specification-limit.schema.json"
+    },
+    {
+      "example": "examples/specification-limit/conduit-offset-emt-1in-limits.json",
+      "schema": "specification-limit/0.1.0/specification-limit.schema.json"
     }
   ]
 }
