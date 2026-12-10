@@ -32,15 +32,68 @@ BINDINGS = {
     "ProductKey": FLOW_COMMON + "#/definitions/productKey",
     "RecordId": RECORD_ID,
 }
-# Per record: a rule SAMM 2.1 cannot state, added to the generated definition (by its name) of the entity it applies to.
-RULES = {
-    "specification-limit": {
-        "Limit": {"anyOf": [{"required": ["max"]}, {"required": ["min"]}]},
-        "TargetCharacteristic": {"oneOf": [{"required": ["propertyUri"]}, {"required": ["bend"]}]},
-    },
-}
 PREFIX = "org.openassemblies."
 BASE = "https://openassemblies.org/"
+DESIGN_CHANGE = BASE + "design-change/0.1.0/design-change.schema.json"
+# Per record: characteristics bound to another record of this standard, at its versioned $id, so each is defined once:
+# the design change's file role and record version, and specification-limit's citation of a standard.
+SPECIFICATION_LIMIT = BASE + "specification-limit/0.2.0/specification-limit.schema.json"
+RECORD_BINDINGS = {
+    "assembly-rule": {
+        "Citation": SPECIFICATION_LIMIT + "#/definitions/Citation",
+        "CitationCharacteristic": SPECIFICATION_LIMIT + "#/definitions/Citation",
+    },
+    "design-release": {
+        "FileRole": DESIGN_CHANGE + "#/definitions/FileRole",
+        "RecordVersion": DESIGN_CHANGE + "#/definitions/RecordVersion",
+    },
+}
+# Per record: a rule SAMM 2.1 cannot state, added to the generated definition (by its name) of the entity it applies
+# to; ROOT names the aspect itself.
+ROOT = ""
+BEFORE_OR_AFTER = {"anyOf": [{"required": ["before"]}, {"required": ["after"]}]}
+MAX_OR_MIN = {"anyOf": [{"required": ["max"]}, {"required": ["min"]}]}
+RULES = {
+    "specification-limit": {
+        "Limit": MAX_OR_MIN,
+        "TargetCharacteristic": {"oneOf": [{"required": ["propertyUri"]}, {"required": ["bend"]}]},
+    },
+    "design-change": {
+        ROOT: {
+            "anyOf": [{"required": ["records"]}, {"required": ["files"]}],
+            "if": {"properties": {"status": {"enum": ["approved", "rejected"]}}, "required": ["status"]},
+            "then": {"required": ["approver", "decidedOn"]},
+        },
+        "RecordChange": BEFORE_OR_AFTER,
+        "FileChange": BEFORE_OR_AFTER,
+    },
+    "design-release": {
+        ROOT: {
+            "allOf": [
+                {
+                    "if": {"properties": {"state": {"enum": ["released", "superseded"]}}, "required": ["state"]},
+                    "then": {
+                        "required": ["changeRef", "releasedOn"],
+                        "properties": {"files": {"allOf": [
+                            {"contains": {"type": "object", "required": ["role"], "properties": {"role": {"const": "native"}}}},
+                            {"contains": {"type": "object", "required": ["role", "file"], "properties": {
+                                "role": {"const": "step-ap242"},
+                                "file": {"type": "object", "required": ["format"], "properties": {"format": {"const": "step-ap242"}}},
+                            }}},
+                        ]}},
+                    },
+                },
+                {
+                    "if": {"properties": {"state": {"const": "superseded"}}, "required": ["state"]},
+                    "then": {"required": ["supersededBy"]},
+                },
+            ],
+        },
+    },
+    "assembly-rule": {
+        "Rule": MAX_OR_MIN,
+    },
+}
 
 
 def run(cli, *args):
@@ -59,20 +112,20 @@ def components(schema):
     return {}, None
 
 
-def bound(name):
-    for local, target in BINDINGS.items():
+def bound(name, bindings):
+    for local, target in bindings.items():
         if name == local or name.endswith("_" + local):
             return target
     return None
 
 
-def shape(raw, schema_id, version, title, rules):
+def shape(raw, schema_id, version, title, rules, bindings):
     comps, prefix = components(raw)
     raw.pop("components", None)
     defs = {}
     for name, sub in comps.items():
         short = name.rsplit("_", 1)[-1]
-        target = bound(name)
+        target = bound(name, bindings)
         defs[short] = {"$ref": target} if target else sub
         if not target and sub.get("type") == "object" and "properties" in sub:
             sub.setdefault("additionalProperties", False)
@@ -91,6 +144,20 @@ def shape(raw, schema_id, version, title, rules):
 
     rewrite(raw)
     rewrite(defs)
+    # An entity that extends an abstract entity (samm:extends) comes out as allOf [$ref base]. Under draft-07 two closed
+    # objects in allOf admit nothing, so the base's properties and required list are written into the entity, which
+    # stays closed; the base stays its own definition, the one shape other records refer to.
+    for sub in defs.values():
+        bases = [a for a in sub.get("allOf", []) if isinstance(a, dict) and set(a) == {"$ref"} and a["$ref"].startswith("#/definitions/")]
+        for a in bases:
+            base = defs.get(a["$ref"][len("#/definitions/"):])
+            if not (isinstance(base, dict) and base.get("type") == "object" and "properties" in base):
+                continue
+            sub["properties"] = {**base["properties"], **sub.get("properties", {})}
+            sub["required"] = list(dict.fromkeys(base.get("required", []) + sub.get("required", [])))
+            sub["allOf"].remove(a)
+        if "allOf" in sub and not sub["allOf"]:
+            del sub["allOf"]
     out = {"$schema": "http://json-schema.org/draft-07/schema#", "$id": schema_id, "title": title,
            "version": version}
     for k, v in raw.items():
@@ -98,6 +165,8 @@ def shape(raw, schema_id, version, title, rules):
             out[k] = v
     if out.get("type") == "object":
         out.setdefault("additionalProperties", False)
+    if ROOT in rules:
+        out.update(rules[ROOT])
     out["definitions"] = dict(sorted(defs.items()))
     return out
 
@@ -119,7 +188,8 @@ def generate(cli, out_dir):
             run(cli, "aspect", ttl, "to", "schema", "-o", raw_path)
             raw = json.load(open(raw_path))
         title = re.sub(r"(?<!^)(?=[A-Z])", " ", os.path.splitext(os.path.basename(ttl))[0])
-        schema = shape(raw, f"{BASE}{record}/{version}/{record}.schema.json", version, title, RULES.get(record, {}))
+        bindings = {**BINDINGS, **RECORD_BINDINGS.get(record, {})}
+        schema = shape(raw, f"{BASE}{record}/{version}/{record}.schema.json", version, title, RULES.get(record, {}), bindings)
         sp = os.path.join(target, f"{record}.schema.json")
         open(sp, "w").write(json.dumps(schema, indent=2, ensure_ascii=False) + "\n")
         ap = os.path.join(target, f"{record}.aas.json")

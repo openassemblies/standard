@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openassemblies.org/assembly-rule/0.1.0/assembly-rule.schema.json",
+  "title": "Assembly Rule",
+  "version": "0.1.0",
+  "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#AssemblyRule",
+  "description": "The rules a design states over a run of an assembly, not on one value: for each rule, the stretch of the run it applies to (its scope), how it combines the values of one field across that stretch (its aggregate), the field it reads, its upper and lower bounds as quantities, the basis of the bounds and the standard they are read from, cited in the one shape Open Assemblies cites a standard in. A run is the governed assembly type repeated along a path, as conduit runs between pull points or a hanger repeats along a run. Where a specification limit bounds one value of one occurrence, an assembly rule bounds what the values add up to or how far apart they are, such as the total bend angle between pull points or the spacing between consecutive supports. No bound is assumed: a rule's bound is read from its basis, and a figure not yet read from its standard is sample data marked so in its basis. Two rules hold across records, and every consumer applies them: a bound's unit is the unit of the field it aggregates (DD for an angle summed, the length unit of the run for a distance), and a count is a bound in C62 (Open Assemblies).",
+  "type": "object",
+  "properties": {
+    "recordId": {
+      "description": "The assembly rule record's own identifier: an https URI on a domain its issuer controls, never changed and never reused. A revised set of rules is a new record with its own identifier.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#recordId",
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecordId"
+        }
+      ]
+    },
+    "governs": {
+      "description": "The assembly record the rules apply to, and the runs of it along a path: its identifier and the Open Assemblies assembly-record version it is stated against.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#governs",
+      "allOf": [
+        {
+          "$ref": "#/definitions/GovernedRecordCharacteristic"
+        }
+      ]
+    },
+    "rules": {
+      "description": "The rules, each over one scope, one aggregate and one field.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#rules",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Rules"
+        }
+      ]
+    }
+  },
+  "required": [
+    "recordId",
+    "governs",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "Aggregate": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Aggregate",
+      "description": "How a rule combines the field's values over its scope: sum, the values added; maximum, the largest value; count, how many values there are; distance-between, the distance along the run between consecutive occurrences.",
+      "enum": [
+        "sum",
+        "maximum",
+        "count",
+        "distance-between"
+      ]
+    },
+    "BasisCharacteristic": {
+      "$ref": "https://schemas.ectropy.ai/v/0.8.0/flow/flow-common.schema.json#/definitions/basis"
+    },
+    "BasisKind": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#BasisKind",
+      "enum": [
+        "measured",
+        "derived",
+        "default",
+        "substituted"
+      ]
+    },
+    "CitationCharacteristic": {
+      "$ref": "https://openassemblies.org/specification-limit/0.2.0/specification-limit.schema.json#/definitions/Citation"
+    },
+    "Decimal": {
+      "type": "number",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Decimal"
+    },
+    "FieldName": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#FieldName",
+      "description": "An assembly-record field, by its path in the record: bend.angle, bend.rotation, bend.centerlineRadius and bend.straightBefore for that field of every bend in scope; placement for where each repeat of the governed assembly sits along the run, the point distance-between is measured from; occurrence.placement for an occurrence's placement within the assembly.",
+      "pattern": "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$"
+    },
+    "GovernedRecordCharacteristic": {
+      "description": "The assembly record an assembly rule record governs.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#GovernedRecordCharacteristic",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "description": "The governed assembly record's identifier: its materialDefinitionId.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#governedRecordId",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Uri"
+            }
+          ]
+        },
+        "version": {
+          "description": "The Open Assemblies assembly-record version the governed record is stated against, such as 0.5.0.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#version",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Version"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordId",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "QuantityCharacteristic": {
+      "$ref": "https://schemas.ectropy.ai/v/2.0.0/_definitions/units.schema.json#/definitions/quantity"
+    },
+    "RecordId": {
+      "$ref": "https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json"
+    },
+    "Rule": {
+      "description": "One rule over a run: its scope, its aggregate over one field, max, min or both as quantities in the aggregate's unit, the basis of the bounds and, where they are read from a published standard, the standard by organisation, designator, year and clause. A rule carries max, min or both; one bound alone is a one-sided rule.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Rule",
+      "type": "object",
+      "properties": {
+        "scope": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#scope",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Scope"
+            }
+          ]
+        },
+        "aggregate": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#aggregate",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Aggregate"
+            }
+          ]
+        },
+        "field": {
+          "description": "The assembly-record field the rule reads, by its path in the record.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#field",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FieldName"
+            }
+          ]
+        },
+        "max": {
+          "description": "The upper bound on the aggregate: the largest value that conforms.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#max",
+          "allOf": [
+            {
+              "$ref": "#/definitions/QuantityCharacteristic"
+            }
+          ]
+        },
+        "min": {
+          "description": "The lower bound on the aggregate: the smallest value that conforms.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#min",
+          "allOf": [
+            {
+              "$ref": "#/definitions/QuantityCharacteristic"
+            }
+          ]
+        },
+        "basis": {
+          "description": "Where the bounds come from: default, read from the published standard this rule cites; substituted, sample data not yet read from a standard, with its source saying so.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#basis",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BasisCharacteristic"
+            }
+          ]
+        },
+        "standard": {
+          "description": "The published standard the bounds are read from, cited as a specification limit's classRef cites one: organisation, designator, the year of the edition, and the clause or table.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#standard",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CitationCharacteristic"
+            }
+          ]
+        }
+      },
+      "required": [
+        "scope",
+        "aggregate",
+        "field",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "max"
+          ]
+        },
+        {
+          "required": [
+            "min"
+          ]
+        }
+      ]
+    },
+    "Rules": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Rules",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Rule"
+      },
+      "minItems": 1
+    },
+    "Scope": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Scope",
+      "description": "The stretch of a run a rule applies to: between-pull-points, the run from one pull point (a box, fitting or end where the cable is pulled) to the next; between-consecutive-supports, the run from one support to the next. The standard may widen the list in a later version.",
+      "enum": [
+        "between-pull-points",
+        "between-consecutive-supports"
+      ]
+    },
+    "Text": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Text"
+    },
+    "TextList": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#TextList",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "UnitOfMeasure": {
+      "$ref": "https://schemas.ectropy.ai/v/2.0.0/_definitions/units.schema.json#/definitions/uom"
+    },
+    "Uri": {
+      "type": "string",
+      "format": "uri",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Uri"
+    },
+    "Version": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.assembly-rule:0.1.0#Version",
+      "description": "A semantic version, major.minor.patch.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  }
+}

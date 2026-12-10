@@ -1,0 +1,186 @@
+#######################################################################
+# Open Assemblies -- design release, 0.1.0
+# The source of https://openassemblies.org/design-release/0.1.0/design-release.schema.json
+# and of its AAS submodel template, both generated from this aspect model.
+# Entities and characteristics that are shared definitions -- the record's
+# identifier and a file reference -- are bound to them at their pinned
+# versions, and a file's role and a record's version are the design
+# change's own definitions; see each one's description. The generator adds
+# the rules its descriptions state: a released or superseded design names
+# the change that released it and the date, and holds its native file and
+# its STEP AP242 export; a superseded design names its successor.
+#######################################################################
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.1.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.1.0#> .
+@prefix samm-e: <urn:samm:org.eclipse.esmf.samm:entity:2.1.0#> .
+@prefix unit: <urn:samm:org.eclipse.esmf.samm:unit:2.1.0#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:org.openassemblies.design-release:0.1.0#> .
+
+:DesignRelease a samm:Aspect ;
+   samm:preferredName "Design release"@en ;
+   samm:description "A design release: one record at one version and its state -- draft, released or superseded -- naming the approved design change that released it and, once superseded, the release that replaced it. Only an approved change releases a design. A release carries the design's files by file reference (uri, sha256, contentType, format); a released or superseded design holds its native CAD file and its neutral STEP AP242 export (role and format step-ap242), and a reader checks each file against its sha256 before relying on it. The record and its version are named as a design change names them. A specification limit record is carried as a file of role other, media type application/json and format specification-limit-<version>, for the record it governs. A release record is never edited: a later state of the design is a new release, and a superseded release names its successor (Open Assemblies)."@en ;
+   samm:properties ( :releaseId [ samm:property :title ; samm:optional true ] :record :state [ samm:property :changeRef ; samm:optional true ] [ samm:property :supersededBy ; samm:optional true ] :files :date [ samm:property :releasedOn ; samm:optional true ] [ samm:property :notes ; samm:optional true ] ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+# ---- top-level properties -------------------------------------------
+
+:releaseId a samm:Property ;
+   samm:preferredName "Release ID"@en ;
+   samm:description "The release's own identifier: an https URI on a domain its issuer controls, never changed and never reused."@en ;
+   samm:characteristic :RecordId ;
+   samm:exampleValue "https://id.example.org/design-releases/trapeze-hanger-001-r1"^^xsd:anyURI .
+
+:title a samm:Property ;
+   samm:characteristic :NonEmptyText .
+
+:record a samm:Property ;
+   samm:description "The record released, at the version released."@en ;
+   samm:characteristic :ReleasedRecordCharacteristic .
+
+:state a samm:Property ;
+   samm:description "draft: not yet released; released: the record at this version is design truth; superseded: a later release replaced it."@en ;
+   samm:characteristic :ReleaseState .
+
+:changeRef a samm:Property ;
+   samm:preferredName "Change reference"@en ;
+   samm:description "The approved design change that released this record at this version, by its changeId."@en ;
+   samm:characteristic :RecordId .
+
+:supersededBy a samm:Property ;
+   samm:description "The release that replaced this one, by its releaseId."@en ;
+   samm:characteristic :RecordId .
+
+:files a samm:Property ;
+   samm:description "The design's files. A released or superseded design holds its native file and its STEP AP242 export."@en ;
+   samm:characteristic :ReleaseFiles .
+
+:date a samm:Property ;
+   samm:description "The date the release record was raised, ISO 8601."@en ;
+   samm:characteristic :Day .
+
+:releasedOn a samm:Property ;
+   samm:description "The date the record at this version was released, ISO 8601."@en ;
+   samm:characteristic :Day .
+
+:notes a samm:Property ;
+   samm:characteristic :NonEmptyText .
+
+# ---- characteristics ------------------------------------------------
+
+:RecordId a samm:Characteristic ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json."@en ;
+   samm:dataType xsd:anyURI .
+
+:Uri a samm:Characteristic ;
+   samm:dataType xsd:anyURI .
+
+:Text a samm:Characteristic ;
+   samm:dataType xsd:string .
+
+:NonEmptyText a samm-c:Trait ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:LengthConstraint ;
+      samm-c:minValue "1"^^xsd:nonNegativeInteger ;
+   ] .
+
+:Day a samm:Characteristic ;
+   samm:dataType xsd:date .
+
+:Count a samm:Characteristic ;
+   samm:dataType xsd:nonNegativeInteger .
+
+:ReleaseState a samm-c:Enumeration ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "draft" "released" "superseded" ) .
+
+:FileRole a samm:Characteristic ;
+   samm:description "Bound to the design change's FileRole, https://openassemblies.org/design-change/0.1.0/design-change.schema.json#/definitions/FileRole."@en ;
+   samm:dataType xsd:string .
+
+:RecordVersion a samm:Characteristic ;
+   samm:description "Bound to the design change's RecordVersion, https://openassemblies.org/design-change/0.1.0/design-change.schema.json#/definitions/RecordVersion."@en ;
+   samm:dataType xsd:string .
+
+:Repository a samm-c:Trait ;
+   samm:description "A repository, owner/name."@en ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" ;
+   ] .
+
+:ReleasedRecordCharacteristic a samm:Characteristic ;
+   samm:dataType :ReleasedRecord .
+
+:ReleaseFileList a samm-c:List ;
+   samm:dataType :ReleaseFile .
+
+:ReleaseFiles a samm-c:Trait ;
+   samm-c:baseCharacteristic :ReleaseFileList ;
+   samm-c:constraint [
+      a samm-c:LengthConstraint ;
+      samm-c:minValue "1"^^xsd:nonNegativeInteger ;
+   ] .
+
+:FileReferenceCharacteristic a samm:Characteristic ;
+   samm:dataType :FileReference .
+
+# ---- entities -------------------------------------------------------
+
+:ReleasedRecord a samm:Entity ;
+   samm:description "The record a release releases: its identifier, where it is held, and the version released."@en ;
+   samm:properties ( :recordId [ samm:property :repo ; samm:optional true ] [ samm:property :path ; samm:optional true ] :version ) .
+
+:recordId a samm:Property ;
+   samm:description "The record's own identifier (an assembly or part record's materialDefinitionId, a configuration's id)."@en ;
+   samm:characteristic :Uri .
+
+:repo a samm:Property ;
+   samm:description "The repository holding the record, owner/name."@en ;
+   samm:characteristic :Repository .
+
+:path a samm:Property ;
+   samm:description "The record file's path in its repository."@en ;
+   samm:characteristic :NonEmptyText .
+
+:version a samm:Property ;
+   samm:description "The version released, as a design change names it."@en ;
+   samm:characteristic :RecordVersion .
+
+:ReleaseFile a samm:Entity ;
+   samm:description "One file of the design: its role, the part record it shapes where the released record is an assembly of several, and its file reference."@en ;
+   samm:properties ( :role [ samm:property :partRef ; samm:optional true ] :file ) .
+
+:role a samm:Property ;
+   samm:characteristic :FileRole .
+
+:partRef a samm:Property ;
+   samm:preferredName "Part reference"@en ;
+   samm:description "The part record the file shapes, where the released record is an assembly of several."@en ;
+   samm:characteristic :Uri .
+
+:file a samm:Property ;
+   samm:characteristic :FileReferenceCharacteristic .
+
+:FileReference a samm:Entity ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/0.1.0/_definitions/file-reference.schema.json."@en ;
+   samm:properties ( :uri :sha256 :contentType [ samm:property :sizeBytes ; samm:optional true ] [ samm:property :format ; samm:optional true ] ) .
+
+:uri a samm:Property ;
+   samm:characteristic :Uri .
+
+:sha256 a samm:Property ;
+   samm:characteristic :Text .
+
+:contentType a samm:Property ;
+   samm:characteristic :Text .
+
+:sizeBytes a samm:Property ;
+   samm:characteristic :Count .
+
+:format a samm:Property ;
+   samm:description "The file format beyond its media type, such as step-ap242 or specification-limit-0.2.0."@en ;
+   samm:characteristic :Text .

@@ -1,0 +1,435 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openassemblies.org/design-change/0.1.0/design-change.schema.json",
+  "title": "Design Change",
+  "version": "0.1.0",
+  "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#DesignChange",
+  "description": "A design change: what changed -- which records, each at the version before and after, and which files, each by file reference before and after -- why, who authored it, who approved it, when, and where it stands. A design is released only by an approved change: the design release it releases names it. A record is named by its own identifier and a version: the record's own version where it carries one, the 40-hex git commit it was read at, or the SHA-256 of the record file's bytes (sha256:<hex>). A file is named by a file reference (uri, sha256, contentType, format). A change touches records, files or both. An approved or rejected change names its approver and the date it was decided. A change record is never edited: a later change is a new record (Open Assemblies).",
+  "type": "object",
+  "properties": {
+    "changeId": {
+      "description": "The change's own identifier: an https URI on a domain its issuer controls, never changed and never reused.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#changeId",
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecordId"
+        }
+      ]
+    },
+    "title": {
+      "description": "What changed, in one line.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#title",
+      "allOf": [
+        {
+          "$ref": "#/definitions/NonEmptyText"
+        }
+      ]
+    },
+    "reason": {
+      "description": "Why the change is made.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#reason",
+      "allOf": [
+        {
+          "$ref": "#/definitions/NonEmptyText"
+        }
+      ]
+    },
+    "records": {
+      "description": "Each record the change touches, at the version before and after. A record the change creates has no before; a record it retires has no after.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#records",
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecordChanges"
+        }
+      ]
+    },
+    "files": {
+      "description": "Each file the change touches, by file reference before and after. A file the change adds has no before; a file it removes has no after.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#files",
+      "allOf": [
+        {
+          "$ref": "#/definitions/FileChanges"
+        }
+      ]
+    },
+    "author": {
+      "description": "Who authored the change.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#author",
+      "allOf": [
+        {
+          "$ref": "#/definitions/PartyCharacteristic"
+        }
+      ]
+    },
+    "approver": {
+      "description": "Who approved or rejected the change.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#approver",
+      "allOf": [
+        {
+          "$ref": "#/definitions/PartyCharacteristic"
+        }
+      ]
+    },
+    "date": {
+      "description": "The date the change was raised, ISO 8601.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#date",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Day"
+        }
+      ]
+    },
+    "decidedOn": {
+      "description": "The date the change was approved or rejected, ISO 8601.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#decidedOn",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Day"
+        }
+      ]
+    },
+    "status": {
+      "description": "Where the change stands. Only an approved change releases a design.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#status",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ChangeStatus"
+        }
+      ]
+    },
+    "decisionRefs": {
+      "description": "The decisions the change acts on, each by a URI its issuer chose.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#decisionRefs",
+      "allOf": [
+        {
+          "$ref": "#/definitions/UriSet"
+        }
+      ]
+    }
+  },
+  "required": [
+    "changeId",
+    "title",
+    "reason",
+    "author",
+    "date",
+    "status"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "records"
+      ]
+    },
+    {
+      "required": [
+        "files"
+      ]
+    }
+  ],
+  "if": {
+    "properties": {
+      "status": {
+        "enum": [
+          "approved",
+          "rejected"
+        ]
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "then": {
+    "required": [
+      "approver",
+      "decidedOn"
+    ]
+  },
+  "definitions": {
+    "ChangeStatus": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#ChangeStatus",
+      "description": "proposed: raised, not yet decided; approved: decided for, and it releases the design; rejected: decided against; withdrawn: taken back by its author.",
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "withdrawn"
+      ]
+    },
+    "Count": {
+      "type": "integer",
+      "minimum": 0,
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#Count"
+    },
+    "Day": {
+      "type": "string",
+      "format": "date",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#Day"
+    },
+    "FileChange": {
+      "description": "One file the change touches, by its role and its file reference before and after. A file change states a before, an after or both.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#FileChange",
+      "type": "object",
+      "properties": {
+        "role": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#role",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FileRole"
+            }
+          ]
+        },
+        "before": {
+          "description": "The file before the change.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#fileBefore",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FileReferenceCharacteristic"
+            }
+          ]
+        },
+        "after": {
+          "description": "The file after the change.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#fileAfter",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FileReferenceCharacteristic"
+            }
+          ]
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "before"
+          ]
+        },
+        {
+          "required": [
+            "after"
+          ]
+        }
+      ]
+    },
+    "FileChanges": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#FileChanges",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/FileChange"
+      },
+      "minItems": 1
+    },
+    "FileReferenceCharacteristic": {
+      "$ref": "https://schemas.ectropy.ai/v/0.1.0/_definitions/file-reference.schema.json"
+    },
+    "FileRole": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#FileRole",
+      "description": "What the file is to the design: the native CAD file, its neutral STEP AP242 export, a DXF profile, a glTF mesh, an IFC model, a drawing, a generation manifest, or another file.",
+      "enum": [
+        "native",
+        "step-ap242",
+        "dxf",
+        "gltf",
+        "ifc",
+        "drawing",
+        "manifest",
+        "other"
+      ]
+    },
+    "NonEmptyText": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#NonEmptyText",
+      "minLength": 1
+    },
+    "PartyCharacteristic": {
+      "description": "A person or an agent who authored, approved or rejected a change.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#PartyCharacteristic",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#kind",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PartyKind"
+            }
+          ]
+        },
+        "name": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#name",
+          "allOf": [
+            {
+              "$ref": "#/definitions/NonEmptyText"
+            }
+          ]
+        },
+        "ref": {
+          "description": "A URI for the party, its issuer's choice.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#ref",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Uri"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "PartyKind": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#PartyKind",
+      "enum": [
+        "person",
+        "agent"
+      ]
+    },
+    "RecordAtCharacteristic": {
+      "description": "A record at one version, and where its file sits at that version.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#RecordAtCharacteristic",
+      "type": "object",
+      "properties": {
+        "version": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#version",
+          "allOf": [
+            {
+              "$ref": "#/definitions/RecordVersion"
+            }
+          ]
+        },
+        "path": {
+          "description": "The record file's path in its repository at that version.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#path",
+          "allOf": [
+            {
+              "$ref": "#/definitions/NonEmptyText"
+            }
+          ]
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "RecordChange": {
+      "description": "One record the change touches: its identifier, the repository that holds it, and its version before and after the change. A record change states a before, an after or both.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#RecordChange",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "description": "The record's own identifier (an assembly or part record's materialDefinitionId, a configuration's id).",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#recordId",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Uri"
+            }
+          ]
+        },
+        "repo": {
+          "description": "The repository holding the record, owner/name.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#repo",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Repository"
+            }
+          ]
+        },
+        "before": {
+          "description": "The record before the change.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#recordBefore",
+          "allOf": [
+            {
+              "$ref": "#/definitions/RecordAtCharacteristic"
+            }
+          ]
+        },
+        "after": {
+          "description": "The record after the change.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#recordAfter",
+          "allOf": [
+            {
+              "$ref": "#/definitions/RecordAtCharacteristic"
+            }
+          ]
+        },
+        "summary": {
+          "description": "What changed in this record.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#summary",
+          "allOf": [
+            {
+              "$ref": "#/definitions/NonEmptyText"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordId"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "before"
+          ]
+        },
+        {
+          "required": [
+            "after"
+          ]
+        }
+      ]
+    },
+    "RecordChanges": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#RecordChanges",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/RecordChange"
+      },
+      "minItems": 1
+    },
+    "RecordId": {
+      "$ref": "https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json"
+    },
+    "RecordVersion": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#RecordVersion",
+      "description": "A record's version: its own semantic version, the 40-hex git commit it was read at, or sha256:<hex> of the record file's bytes.",
+      "pattern": "^([0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?|[0-9a-f]{40}|sha256:[0-9a-f]{64})$"
+    },
+    "Repository": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#Repository",
+      "description": "A repository, owner/name.",
+      "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+    },
+    "Text": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#Text"
+    },
+    "Uri": {
+      "type": "string",
+      "format": "uri",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#Uri"
+    },
+    "UriSet": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-change:0.1.0#UriSet",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true
+    }
+  }
+}

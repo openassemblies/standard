@@ -1,0 +1,481 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openassemblies.org/specification-limit/0.2.0/specification-limit.schema.json",
+  "title": "Specification Limit",
+  "version": "0.2.0",
+  "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#SpecificationLimit",
+  "description": "The limits a design states on the values of one assembly record: for each value it limits, the occurrence's parameter or bend it applies to, its upper and lower specification limits as quantities in the nominal's own unit, whether they are actual limits or deviations from the nominal (QIF 3.0's DefinedAsLimit), and their basis; and, optionally, the general tolerance class that applies to every value without a limit of its own (Open Assemblies). The record is issued, and revised, by the design release that carries it, apart from the assembly record it governs. Four rules hold across records, and every consumer applies them: a limit's unit is its nominal's unit; when definedAsLimit is true, max is at or above min; a limit's target resolves to the governed record, the occurrence it names in that record, and the parameter or bend it names in that occurrence; and a record holds at most one limit per target. A bend target resolves only when the governed record's bend states the field it names: centerlineRadius and straightBefore are optional in an assembly record's bend, so a record that states no straights cannot be the target of a straightBefore limit.",
+  "type": "object",
+  "properties": {
+    "recordId": {
+      "description": "The specification limit record's own identifier: an https URI on a domain its issuer controls, never changed and never reused. A revised set of limits is a new record with its own identifier.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#recordId",
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecordId"
+        }
+      ]
+    },
+    "governs": {
+      "description": "The assembly record whose values the limits apply to: its identifier and the Open Assemblies assembly-record version it is stated against.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#governs",
+      "allOf": [
+        {
+          "$ref": "#/definitions/GovernedRecordCharacteristic"
+        }
+      ]
+    },
+    "limits": {
+      "description": "The limits, one per target. A value with no limit here takes the record's classRef, when the record names one.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#limits",
+      "allOf": [
+        {
+          "$ref": "#/definitions/LimitList"
+        }
+      ]
+    },
+    "classRef": {
+      "description": "The general tolerance class that applies to every value of the governed record without a limit of its own in this record, cited as QIF 3.0 cites a standard: organisation, designator, year, and the class within it. A limit on a target overrides the class for that target. The class's values are the cited standard's; they are not restated here.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#classRef",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ClassReferenceCharacteristic"
+        }
+      ]
+    }
+  },
+  "required": [
+    "recordId",
+    "governs",
+    "limits"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "BasisCharacteristic": {
+      "$ref": "https://schemas.ectropy.ai/v/0.8.0/flow/flow-common.schema.json#/definitions/basis"
+    },
+    "BasisKind": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#BasisKind",
+      "enum": [
+        "measured",
+        "derived",
+        "default",
+        "substituted"
+      ]
+    },
+    "BendField": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#BendField",
+      "description": "The field of a bend a limit applies to, named as the assembly record's bend names it: angle, the bend angle; centerlineRadius, the radius the bend is made to at the tube's centreline; rotation, the rotation of the bend's plane from the previous bend's plane; straightBefore, the straight fed before the bend. A limit on angle or rotation is stated in degrees (DD); a limit on centerlineRadius or straightBefore in the nominal's length unit.",
+      "enum": [
+        "angle",
+        "centerlineRadius",
+        "rotation",
+        "straightBefore"
+      ]
+    },
+    "BendIndex": {
+      "type": "integer",
+      "minimum": 1,
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#BendIndex",
+      "description": "A bend's position in its occurrence's bend list, 1 for the first bend."
+    },
+    "BendReferenceCharacteristic": {
+      "description": "One bend of an occurrence, by its position in the occurrence's bend list, and the field of the bend the limit applies to.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#BendReferenceCharacteristic",
+      "type": "object",
+      "properties": {
+        "index": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#index",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BendIndex"
+            }
+          ]
+        },
+        "field": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#field",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BendField"
+            }
+          ]
+        }
+      },
+      "required": [
+        "index",
+        "field"
+      ],
+      "additionalProperties": false
+    },
+    "Citation": {
+      "description": "A published standard, cited as QIF 3.0 cites a standard: by organisation, designator and the year of the edition cited, and, optionally, the clause or table within it. Open Assemblies cites a standard in this one shape wherever a record cites one.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Citation",
+      "type": "object",
+      "properties": {
+        "organization": {
+          "description": "The organisation that publishes the standard, such as ISO.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#organization",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "designator": {
+          "description": "The standard's designator as its publisher states it.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#designator",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "year": {
+          "description": "The year of the edition cited.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#year",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Year"
+            }
+          ]
+        },
+        "clause": {
+          "description": "The section, clause or table within the standard, as the standard numbers it, such as 358.26.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#clause",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        }
+      },
+      "required": [
+        "organization",
+        "designator",
+        "year"
+      ],
+      "additionalProperties": false
+    },
+    "ClassReference": {
+      "description": "A general tolerance class in a published standard: the standard's citation, and the class within it.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#ClassReferenceCharacteristic",
+      "type": "object",
+      "properties": {
+        "organization": {
+          "description": "The organisation that publishes the standard, such as ISO.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#organization",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "designator": {
+          "description": "The standard's designator as its publisher states it.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#designator",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "year": {
+          "description": "The year of the edition cited.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#year",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Year"
+            }
+          ]
+        },
+        "clause": {
+          "description": "The section, clause or table within the standard, as the standard numbers it, such as 358.26.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#clause",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "class": {
+          "description": "The tolerance class within the standard, as the standard names it.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#toleranceClass",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        }
+      },
+      "required": [
+        "organization",
+        "designator",
+        "year",
+        "class"
+      ],
+      "additionalProperties": false
+    },
+    "ClassReferenceCharacteristic": {
+      "description": "A general tolerance class in a published standard: the standard's citation, and the class within it.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#ClassReferenceCharacteristic",
+      "type": "object",
+      "properties": {
+        "organization": {
+          "description": "The organisation that publishes the standard, such as ISO.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#organization",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "designator": {
+          "description": "The standard's designator as its publisher states it.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#designator",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "year": {
+          "description": "The year of the edition cited.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#year",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Year"
+            }
+          ]
+        },
+        "clause": {
+          "description": "The section, clause or table within the standard, as the standard numbers it, such as 358.26.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#clause",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "class": {
+          "description": "The tolerance class within the standard, as the standard names it.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#toleranceClass",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        }
+      },
+      "required": [
+        "organization",
+        "designator",
+        "year",
+        "class"
+      ],
+      "additionalProperties": false
+    },
+    "Decimal": {
+      "type": "number",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Decimal"
+    },
+    "Flag": {
+      "type": "boolean",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Flag"
+    },
+    "GovernedRecordCharacteristic": {
+      "description": "The assembly record a specification limit record governs.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#GovernedRecordCharacteristic",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "description": "The governed assembly record's identifier: its materialDefinitionId.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#governedRecordId",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Uri"
+            }
+          ]
+        },
+        "version": {
+          "description": "The Open Assemblies assembly-record version the governed record is stated against, such as 0.5.0.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#version",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Version"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordId",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Limit": {
+      "description": "One limit on one value of the governed record, after QIF 3.0's linear and angular tolerances: a target, max, min or both, whether they are actual limits or deviations from the nominal, and their basis. A limit carries max, min or both; one bound alone is a one-sided limit. Both bounds are stated in the nominal's own unit.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Limit",
+      "type": "object",
+      "properties": {
+        "target": {
+          "description": "The value the limit applies to.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#target",
+          "allOf": [
+            {
+              "$ref": "#/definitions/TargetCharacteristic"
+            }
+          ]
+        },
+        "max": {
+          "description": "The upper specification limit, in the nominal's own unit: the largest value that conforms when definedAsLimit is true, the largest deviation above the nominal that conforms when it is false.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#max",
+          "allOf": [
+            {
+              "$ref": "#/definitions/QuantityCharacteristic"
+            }
+          ]
+        },
+        "min": {
+          "description": "The lower specification limit, in the nominal's own unit: the smallest value that conforms when definedAsLimit is true, the deviation from the nominal (negative below it) that conforms when it is false.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#min",
+          "allOf": [
+            {
+              "$ref": "#/definitions/QuantityCharacteristic"
+            }
+          ]
+        },
+        "definedAsLimit": {
+          "description": "As QIF 3.0's DefinedAsLimit: true, max and min are actual limits on the value, a design range; false, they are deviations from the nominal the governed record states, a tolerance, and either may be negative.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#definedAsLimit",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Flag"
+            }
+          ]
+        },
+        "basis": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#basis",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BasisCharacteristic"
+            }
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "definedAsLimit",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "max"
+          ]
+        },
+        {
+          "required": [
+            "min"
+          ]
+        }
+      ]
+    },
+    "LimitList": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#LimitList",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Limit"
+      }
+    },
+    "QuantityCharacteristic": {
+      "$ref": "https://schemas.ectropy.ai/v/2.0.0/_definitions/units.schema.json#/definitions/quantity"
+    },
+    "RecordId": {
+      "$ref": "https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json"
+    },
+    "TargetCharacteristic": {
+      "description": "A value of the governed record: an occurrence, by its occurrenceId, and either one of its parameters, by propertyUri, or one of its bends, by index and field. A target names a parameter or a bend, not both.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#TargetCharacteristic",
+      "type": "object",
+      "properties": {
+        "occurrenceId": {
+          "description": "The occurrence's identifier in the governed record.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#occurrenceId",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Text"
+            }
+          ]
+        },
+        "propertyUri": {
+          "description": "The published property URI of the occurrence's parameter the limit applies to.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#propertyUri",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Uri"
+            }
+          ]
+        },
+        "bend": {
+          "description": "The occurrence's bend the limit applies to, and the field of the bend.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#bend",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BendReferenceCharacteristic"
+            }
+          ]
+        }
+      },
+      "required": [
+        "occurrenceId"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "propertyUri"
+          ]
+        },
+        {
+          "required": [
+            "bend"
+          ]
+        }
+      ]
+    },
+    "Text": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Text"
+    },
+    "TextList": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#TextList",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "UnitOfMeasure": {
+      "$ref": "https://schemas.ectropy.ai/v/2.0.0/_definitions/units.schema.json#/definitions/uom"
+    },
+    "Uri": {
+      "type": "string",
+      "format": "uri",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Uri"
+    },
+    "Version": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Version",
+      "description": "A semantic version, major.minor.patch.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "Year": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.specification-limit:0.2.0#Year",
+      "description": "A calendar year, four digits.",
+      "pattern": "^[0-9]{4}$"
+    }
+  }
+}

@@ -1,0 +1,250 @@
+#######################################################################
+# Open Assemblies -- design change, 0.1.0
+# The source of https://openassemblies.org/design-change/0.1.0/design-change.schema.json
+# and of its AAS submodel template, both generated from this aspect model.
+# Entities and characteristics that are shared definitions -- the record's
+# identifier and a file reference -- are bound to them at their pinned
+# versions; see each one's description. The generator adds the rules its
+# descriptions state: a change touches records, files or both; an approved
+# or rejected change names its approver and the date it was decided; a
+# record change and a file change each state a before, an after or both.
+#######################################################################
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.1.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.1.0#> .
+@prefix samm-e: <urn:samm:org.eclipse.esmf.samm:entity:2.1.0#> .
+@prefix unit: <urn:samm:org.eclipse.esmf.samm:unit:2.1.0#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:org.openassemblies.design-change:0.1.0#> .
+
+:DesignChange a samm:Aspect ;
+   samm:preferredName "Design change"@en ;
+   samm:description "A design change: what changed -- which records, each at the version before and after, and which files, each by file reference before and after -- why, who authored it, who approved it, when, and where it stands. A design is released only by an approved change: the design release it releases names it. A record is named by its own identifier and a version: the record's own version where it carries one, the 40-hex git commit it was read at, or the SHA-256 of the record file's bytes (sha256:<hex>). A file is named by a file reference (uri, sha256, contentType, format). A change touches records, files or both. An approved or rejected change names its approver and the date it was decided. A change record is never edited: a later change is a new record (Open Assemblies)."@en ;
+   samm:properties ( :changeId :title :reason [ samm:property :records ; samm:optional true ] [ samm:property :files ; samm:optional true ] :author [ samm:property :approver ; samm:optional true ] :date [ samm:property :decidedOn ; samm:optional true ] :status [ samm:property :decisionRefs ; samm:optional true ] ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+# ---- top-level properties -------------------------------------------
+
+:changeId a samm:Property ;
+   samm:preferredName "Change ID"@en ;
+   samm:description "The change's own identifier: an https URI on a domain its issuer controls, never changed and never reused."@en ;
+   samm:characteristic :RecordId ;
+   samm:exampleValue "https://id.example.org/design-changes/trapeze-hanger-001-first-release"^^xsd:anyURI .
+
+:title a samm:Property ;
+   samm:description "What changed, in one line."@en ;
+   samm:characteristic :NonEmptyText .
+
+:reason a samm:Property ;
+   samm:description "Why the change is made."@en ;
+   samm:characteristic :NonEmptyText .
+
+:records a samm:Property ;
+   samm:description "Each record the change touches, at the version before and after. A record the change creates has no before; a record it retires has no after."@en ;
+   samm:characteristic :RecordChanges .
+
+:files a samm:Property ;
+   samm:description "Each file the change touches, by file reference before and after. A file the change adds has no before; a file it removes has no after."@en ;
+   samm:characteristic :FileChanges .
+
+:author a samm:Property ;
+   samm:description "Who authored the change."@en ;
+   samm:characteristic :PartyCharacteristic .
+
+:approver a samm:Property ;
+   samm:description "Who approved or rejected the change."@en ;
+   samm:characteristic :PartyCharacteristic .
+
+:date a samm:Property ;
+   samm:description "The date the change was raised, ISO 8601."@en ;
+   samm:characteristic :Day .
+
+:decidedOn a samm:Property ;
+   samm:description "The date the change was approved or rejected, ISO 8601."@en ;
+   samm:characteristic :Day .
+
+:status a samm:Property ;
+   samm:description "Where the change stands. Only an approved change releases a design."@en ;
+   samm:characteristic :ChangeStatus .
+
+:decisionRefs a samm:Property ;
+   samm:preferredName "Decision references"@en ;
+   samm:description "The decisions the change acts on, each by a URI its issuer chose."@en ;
+   samm:characteristic :UriSet .
+
+# ---- characteristics ------------------------------------------------
+
+:RecordId a samm:Characteristic ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json."@en ;
+   samm:dataType xsd:anyURI .
+
+:Uri a samm:Characteristic ;
+   samm:dataType xsd:anyURI .
+
+:Text a samm:Characteristic ;
+   samm:dataType xsd:string .
+
+:NonEmptyText a samm-c:Trait ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:LengthConstraint ;
+      samm-c:minValue "1"^^xsd:nonNegativeInteger ;
+   ] .
+
+:Day a samm:Characteristic ;
+   samm:dataType xsd:date .
+
+:UriSet a samm-c:Set ;
+   samm:dataType xsd:anyURI .
+
+:ChangeStatus a samm-c:Enumeration ;
+   samm:description "proposed: raised, not yet decided; approved: decided for, and it releases the design; rejected: decided against; withdrawn: taken back by its author."@en ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "proposed" "approved" "rejected" "withdrawn" ) .
+
+:FileRole a samm-c:Enumeration ;
+   samm:description "What the file is to the design: the native CAD file, its neutral STEP AP242 export, a DXF profile, a glTF mesh, an IFC model, a drawing, a generation manifest, or another file."@en ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "native" "step-ap242" "dxf" "gltf" "ifc" "drawing" "manifest" "other" ) .
+
+:PartyKind a samm-c:Enumeration ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "person" "agent" ) .
+
+:RecordVersion a samm-c:Trait ;
+   samm:description "A record's version: its own semantic version, the 40-hex git commit it was read at, or sha256:<hex> of the record file's bytes."@en ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^([0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?|[0-9a-f]{40}|sha256:[0-9a-f]{64})$" ;
+   ] .
+
+:Repository a samm-c:Trait ;
+   samm:description "A repository, owner/name."@en ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" ;
+   ] .
+
+:RecordChangeList a samm-c:List ;
+   samm:dataType :RecordChange .
+
+:RecordChanges a samm-c:Trait ;
+   samm-c:baseCharacteristic :RecordChangeList ;
+   samm-c:constraint [
+      a samm-c:LengthConstraint ;
+      samm-c:minValue "1"^^xsd:nonNegativeInteger ;
+   ] .
+
+:FileChangeList a samm-c:List ;
+   samm:dataType :FileChange .
+
+:FileChanges a samm-c:Trait ;
+   samm-c:baseCharacteristic :FileChangeList ;
+   samm-c:constraint [
+      a samm-c:LengthConstraint ;
+      samm-c:minValue "1"^^xsd:nonNegativeInteger ;
+   ] .
+
+:RecordAtCharacteristic a samm:Characteristic ;
+   samm:dataType :RecordAt .
+
+:FileReferenceCharacteristic a samm:Characteristic ;
+   samm:dataType :FileReference .
+
+:PartyCharacteristic a samm:Characteristic ;
+   samm:dataType :Party .
+
+:Count a samm:Characteristic ;
+   samm:dataType xsd:nonNegativeInteger .
+
+# ---- entities -------------------------------------------------------
+
+:RecordChange a samm:Entity ;
+   samm:description "One record the change touches: its identifier, the repository that holds it, and its version before and after the change. A record change states a before, an after or both."@en ;
+   samm:properties ( :recordId [ samm:property :repo ; samm:optional true ] [ samm:property :recordBefore ; samm:optional true ] [ samm:property :recordAfter ; samm:optional true ] [ samm:property :summary ; samm:optional true ] ) .
+
+:recordId a samm:Property ;
+   samm:description "The record's own identifier (an assembly or part record's materialDefinitionId, a configuration's id)."@en ;
+   samm:characteristic :Uri .
+
+:repo a samm:Property ;
+   samm:description "The repository holding the record, owner/name."@en ;
+   samm:characteristic :Repository .
+
+:recordBefore a samm:Property ;
+   samm:payloadName "before" ;
+   samm:description "The record before the change."@en ;
+   samm:characteristic :RecordAtCharacteristic .
+
+:recordAfter a samm:Property ;
+   samm:payloadName "after" ;
+   samm:description "The record after the change."@en ;
+   samm:characteristic :RecordAtCharacteristic .
+
+:summary a samm:Property ;
+   samm:description "What changed in this record."@en ;
+   samm:characteristic :NonEmptyText .
+
+:RecordAt a samm:Entity ;
+   samm:description "A record at one version, and where its file sits at that version."@en ;
+   samm:properties ( :version [ samm:property :path ; samm:optional true ] ) .
+
+:version a samm:Property ;
+   samm:characteristic :RecordVersion .
+
+:path a samm:Property ;
+   samm:description "The record file's path in its repository at that version."@en ;
+   samm:characteristic :NonEmptyText .
+
+:FileChange a samm:Entity ;
+   samm:description "One file the change touches, by its role and its file reference before and after. A file change states a before, an after or both."@en ;
+   samm:properties ( :role [ samm:property :fileBefore ; samm:optional true ] [ samm:property :fileAfter ; samm:optional true ] ) .
+
+:role a samm:Property ;
+   samm:characteristic :FileRole .
+
+:fileBefore a samm:Property ;
+   samm:payloadName "before" ;
+   samm:description "The file before the change."@en ;
+   samm:characteristic :FileReferenceCharacteristic .
+
+:fileAfter a samm:Property ;
+   samm:payloadName "after" ;
+   samm:description "The file after the change."@en ;
+   samm:characteristic :FileReferenceCharacteristic .
+
+:Party a samm:Entity ;
+   samm:description "A person or an agent who authored, approved or rejected a change."@en ;
+   samm:properties ( :kind :name [ samm:property :ref ; samm:optional true ] ) .
+
+:kind a samm:Property ;
+   samm:characteristic :PartyKind .
+
+:name a samm:Property ;
+   samm:characteristic :NonEmptyText .
+
+:ref a samm:Property ;
+   samm:description "A URI for the party, its issuer's choice."@en ;
+   samm:characteristic :Uri .
+
+:FileReference a samm:Entity ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/0.1.0/_definitions/file-reference.schema.json."@en ;
+   samm:properties ( :uri :sha256 :contentType [ samm:property :sizeBytes ; samm:optional true ] [ samm:property :format ; samm:optional true ] ) .
+
+:uri a samm:Property ;
+   samm:characteristic :Uri .
+
+:sha256 a samm:Property ;
+   samm:characteristic :Text .
+
+:contentType a samm:Property ;
+   samm:characteristic :Text .
+
+:sizeBytes a samm:Property ;
+   samm:characteristic :Count .
+
+:format a samm:Property ;
+   samm:description "The file format beyond its media type."@en ;
+   samm:characteristic :Text .

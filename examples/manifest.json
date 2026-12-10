@@ -18,7 +18,31 @@
     },
     {
       "example": "examples/specification-limit/conduit-offset-emt-1in-limits.json",
-      "schema": "specification-limit/0.1.0/specification-limit.schema.json"
+      "schema": "specification-limit/0.2.0/specification-limit.schema.json"
+    },
+    {
+      "example": "examples/design-change/trapeze-hanger-001-first-release.json",
+      "schema": "design-change/0.1.0/design-change.schema.json"
+    },
+    {
+      "example": "examples/design-change/trapeze-hanger-001-widen-channel.json",
+      "schema": "design-change/0.1.0/design-change.schema.json"
+    },
+    {
+      "example": "examples/design-release/trapeze-hanger-001-r1.json",
+      "schema": "design-release/0.1.0/design-release.schema.json"
+    },
+    {
+      "example": "examples/design-release/trapeze-hanger-001-r2.json",
+      "schema": "design-release/0.1.0/design-release.schema.json"
+    },
+    {
+      "example": "examples/assembly-rule/conduit-offset-emt-1in-rules.json",
+      "schema": "assembly-rule/0.1.0/assembly-rule.schema.json"
+    },
+    {
+      "example": "examples/assembly-rule/trapeze-hanger-001-rules.json",
+      "schema": "assembly-rule/0.1.0/assembly-rule.schema.json"
     }
   ]
 }

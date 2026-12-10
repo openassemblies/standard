@@ -1,0 +1,1222 @@
+{
+  "assetAdministrationShells" : [ {
+    "modelType" : "AssetAdministrationShell",
+    "assetInformation" : {
+      "assetKind" : "Type",
+      "globalAssetId" : "urn:samm:org.openassemblies.design-release:0.1.0#DesignRelease"
+    },
+    "submodels" : [ {
+      "keys" : [ {
+        "type" : "Submodel",
+        "value" : "urn:samm:org.openassemblies.design-release:0.1.0#DesignRelease/submodel"
+      } ],
+      "type" : "ModelReference"
+    } ],
+    "administration" : { },
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#DesignRelease",
+    "description" : [ {
+      "language" : "en",
+      "text" : "defaultAdminShell"
+    } ],
+    "idShort" : "defaultAdminShell"
+  } ],
+  "conceptDescriptions" : [ {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "A design release: one record at one version and its state -- draft, released or superseded -- naming the approved design change that released it and, once superseded, the release that replaced it. Only an approved change releases a design. A release carries the design's files by file reference (uri, sha256, contentType, format); a released or superseded design holds its native CAD file and its neutral STEP AP242 export (role and format step-ap242), and a reader checks each file against its sha256 before relying on it. The record and its version are named as a design change names them. A specification limit record is carried as a file of role other, media type application/json and format specification-limit-<version>, for the record it governs. A release record is never edited: a later state of the design is a new release, and a superseded release names its successor (Open Assemblies)."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Design release"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#DesignRelease",
+    "category" : "APPLICATION_CLASS",
+    "description" : [ {
+      "language" : "en",
+      "text" : "A design release: one record at one version and its state -- draft, released or superseded -- naming the approved design change that released it and, once superseded, the release that replaced it. Only an approved change releases a design. A release carries the design's files by file reference (uri, sha256, contentType, format); a released or superseded design holds its native CAD file and its neutral STEP AP242 export (role and format step-ap242), and a reader checks each file against its sha256 before relying on it. The record and its version are named as a design change names them. A specification limit record is carried as a file of role other, media type application/json and format specification-limit-<version>, for the record it governs. A release record is never edited: a later state of the design is a new release, and a superseded release names its successor (Open Assemblies)."
+    } ],
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Design release"
+    } ],
+    "idShort" : "DesignRelease"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The release's own identifier: an https URI on a domain its issuer controls, never changed and never reused."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Release ID"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#releaseId",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Release ID"
+    } ],
+    "idShort" : "releaseId"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "title"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "title"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#title",
+    "idShort" : "title"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The record's own identifier (an assembly or part record's materialDefinitionId, a configuration's id)."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "recordId"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#recordId",
+    "idShort" : "recordId"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The repository holding the record, owner/name."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "repo"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#repo",
+    "idShort" : "repo"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The record file's path in its repository."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "path"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#path",
+    "idShort" : "path"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The version released, as a design change names it."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "version"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#version",
+    "idShort" : "version"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The record released, at the version released."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "record"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#record",
+    "idShort" : "record"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "draft: not yet released; released: the record at this version is design truth; superseded: a later release replaced it."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "state"
+        } ],
+        "valueList" : {
+          "valueReferencePairs" : [ {
+            "value" : "draft",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.design-release:0.1.0#ReleaseState:_draft7743ce34"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "released",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.design-release:0.1.0#ReleaseState:_releasedd29eae13"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "superseded",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.design-release:0.1.0#ReleaseState:_superseded444bd9c5"
+              } ],
+              "type" : "ModelReference"
+            }
+          } ]
+        }
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#state",
+    "idShort" : "state"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The approved design change that released this record at this version, by its changeId."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Change reference"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#changeRef",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Change reference"
+    } ],
+    "idShort" : "changeRef"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The release that replaced this one, by its releaseId."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "supersededBy"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#supersededBy",
+    "idShort" : "supersededBy"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "role"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "role"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#role",
+    "idShort" : "role"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The part record the file shapes, where the released record is an assembly of several."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Part reference"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#partRef",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Part reference"
+    } ],
+    "idShort" : "partRef"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "uri"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "uri"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#uri",
+    "idShort" : "uri"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "sha256"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "sha256"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#sha256",
+    "idShort" : "sha256"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "contentType"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "contentType"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#contentType",
+    "idShort" : "contentType"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "INTEGER_COUNT",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "sizeBytes"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "sizeBytes"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#sizeBytes",
+    "idShort" : "sizeBytes"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The file format beyond its media type, such as step-ap242 or specification-limit-0.2.0."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "format"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#format",
+    "idShort" : "format"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "file"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "file"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#file",
+    "idShort" : "file"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The design's files. A released or superseded design holds its native file and its STEP AP242 export."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "files"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#files",
+    "idShort" : "files"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The date the release record was raised, ISO 8601."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "date"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#date",
+    "idShort" : "date"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The date the record at this version was released, ISO 8601."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "releasedOn"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#releasedOn",
+    "idShort" : "releasedOn"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "notes"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "notes"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#notes",
+    "idShort" : "notes"
+  } ],
+  "submodels" : [ {
+    "modelType" : "Submodel",
+    "kind" : "Template",
+    "semanticId" : {
+      "keys" : [ {
+        "type" : "GlobalReference",
+        "value" : "urn:samm:org.openassemblies.design-release:0.1.0#DesignRelease"
+      } ],
+      "type" : "ExternalReference"
+    },
+    "administration" : { },
+    "id" : "urn:samm:org.openassemblies.design-release:0.1.0#DesignRelease/submodel",
+    "description" : [ {
+      "language" : "en",
+      "text" : "A design release: one record at one version and its state -- draft, released or superseded -- naming the approved design change that released it and, once superseded, the release that replaced it. Only an approved change releases a design. A release carries the design's files by file reference (uri, sha256, contentType, format); a released or superseded design holds its native CAD file and its neutral STEP AP242 export (role and format step-ap242), and a reader checks each file against its sha256 before relying on it. The record and its version are named as a design change names them. A specification limit record is carried as a file of role other, media type application/json and format specification-limit-<version>, for the record it governs. A release record is never edited: a later state of the design is a new release, and a superseded release names its successor (Open Assemblies)."
+    } ],
+    "idShort" : "DesignRelease",
+    "submodelElements" : [ {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#releaseId"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "value" : "https://id.example.org/design-releases/trapeze-hanger-001-r1",
+      "valueType" : "xs:anyURI",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      }, {
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/ExampleValue",
+        "value" : "https://id.example.org/design-releases/trapeze-hanger-001-r1",
+        "valueType" : "xs:string"
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Release ID"
+      } ],
+      "idShort" : "releaseId"
+    }, {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#title"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "valueType" : "xs:string",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "ZeroToOne",
+        "valueType" : "xs:string"
+      } ],
+      "idShort" : "title"
+    }, {
+      "modelType" : "SubmodelElementCollection",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#ReleasedRecord"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      } ],
+      "description" : [ {
+        "language" : "en",
+        "text" : "The record released, at the version released."
+      } ],
+      "idShort" : "record",
+      "value" : [ {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.design-release:0.1.0#recordId"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:anyURI",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "recordId"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.design-release:0.1.0#repo"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "ZeroToOne",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "repo"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.design-release:0.1.0#path"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "ZeroToOne",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "path"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.design-release:0.1.0#version"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "version"
+      } ]
+    }, {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#state"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "valueType" : "xs:string",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      } ],
+      "idShort" : "state"
+    }, {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#changeRef"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "valueType" : "xs:anyURI",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "ZeroToOne",
+        "valueType" : "xs:string"
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Change reference"
+      } ],
+      "idShort" : "changeRef"
+    }, {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#supersededBy"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "valueType" : "xs:anyURI",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "ZeroToOne",
+        "valueType" : "xs:string"
+      } ],
+      "idShort" : "supersededBy"
+    }, {
+      "modelType" : "SubmodelElementCollection",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#ReleaseFile"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      } ],
+      "description" : [ {
+        "language" : "en",
+        "text" : "The design's files. A released or superseded design holds its native file and its STEP AP242 export."
+      } ],
+      "idShort" : "files",
+      "value" : [ {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.design-release:0.1.0#role"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "role"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.design-release:0.1.0#partRef"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:anyURI",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "ZeroToOne",
+          "valueType" : "xs:string"
+        } ],
+        "displayName" : [ {
+          "language" : "en",
+          "text" : "Part reference"
+        } ],
+        "idShort" : "partRef"
+      }, {
+        "modelType" : "SubmodelElementCollection",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.design-release:0.1.0#FileReference"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "file",
+        "value" : [ {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.design-release:0.1.0#uri"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:anyURI",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "uri"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.design-release:0.1.0#sha256"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "sha256"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.design-release:0.1.0#contentType"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "contentType"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.design-release:0.1.0#sizeBytes"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:nonNegativeInteger",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToOne",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "sizeBytes"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.design-release:0.1.0#format"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToOne",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "format"
+        } ]
+      } ]
+    }, {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#date"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "valueType" : "xs:date",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      } ],
+      "idShort" : "date"
+    }, {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#releasedOn"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "valueType" : "xs:date",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "ZeroToOne",
+        "valueType" : "xs:string"
+      } ],
+      "idShort" : "releasedOn"
+    }, {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.design-release:0.1.0#notes"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "valueType" : "xs:string",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "ZeroToOne",
+        "valueType" : "xs:string"
+      } ],
+      "idShort" : "notes"
+    } ]
+  } ]
+}

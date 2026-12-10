@@ -1,0 +1,22 @@
+{
+  "recordId": "https://id.example.org/assembly-rules/trapeze-hanger-001-rules",
+  "governs": {
+    "recordId": "https://id.example.org/assemblies/trapeze-hanger-001",
+    "version": "0.5.0"
+  },
+  "rules": [
+    {
+      "scope": "between-consecutive-supports",
+      "aggregate": "distance-between",
+      "field": "placement",
+      "max": {
+        "value": 1.5,
+        "uom": "MTR"
+      },
+      "basis": {
+        "kind": "substituted",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, read from no published support-spacing table, and not a recommendation. The distance along the run between consecutive trapeze hangers is at most 1.5 m."
+      }
+    }
+  ]
+}
