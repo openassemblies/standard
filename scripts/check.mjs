@@ -183,8 +183,51 @@ for (const schema of files.filter((rel) => recordOf(rel) === 'specification-limi
     ['a classRef without its year', seed((d) => { d.classRef = { organization: 'ISO', designator: 'X', class: 'x' }; })],
     ['a target naming both a parameter and a bend', seed((d) => { d.limits[0].target = { occurrenceId: 'X', propertyUri: 'https://example.org/p', bend: { index: 1, field: 'angle' } }; })],
     ['a target naming neither a parameter nor a bend', seed((d) => { d.limits[0].target = { occurrenceId: 'X' }; })],
+    ['a bend target naming a field a bend does not have', seed((d) => { d.limits[0].target = { occurrenceId: 'X', bend: { index: 1, field: 'radius' } }; })],
+    ['a classRef with an edition in place of its year', seed((d) => { d.classRef = { organization: 'ISO', designator: 'X', edition: '2000', class: 'x' }; })],
   ];
   for (const [what, doc] of seeded) if (v(doc)) fail(schema, `accepts ${what}`);
+}
+
+// 4d. The design change, the design release and the assembly rule refuse what their records cannot carry, each
+// proven on seeded defects made from the record's first example.
+const SEEDED = {
+  'design-change': [
+    ['a change whose id is not an https record id', (d) => { d.changeId = 'urn:example:design-change:x'; }],
+    ['a change status outside its list', (d) => { d.status = 'merged'; }],
+    ['an approved change that names no approver', (d) => { d.status = 'approved'; delete d.approver; }],
+    ['a change that touches neither a record nor a file', (d) => { delete d.records; delete d.files; }],
+    ['a file change with neither a before nor an after', (d) => { d.files = [{ role: 'native' }]; }],
+  ],
+  'design-release': [
+    ['a released design that names no change', (d) => { d.state = 'released'; delete d.changeRef; }],
+    ['a file whose role is outside the design change\'s roles', (d) => { d.files[0].role = 'photo'; }],
+    ['a superseded design that names no successor', (d) => { d.state = 'superseded'; delete d.supersededBy; }],
+    ['a released design without its STEP AP242 export', (d) => { d.state = 'released'; d.files = d.files.filter((f) => f.role !== 'step-ap242'); }],
+    ['a release whose id is not an https record id', (d) => { d.releaseId = 'urn:example:design-release:x'; }],
+  ],
+  'assembly-rule': [
+    ['a rule with no bound', (d) => { delete d.rules[0].max; delete d.rules[0].min; }],
+    ['an aggregate outside its list', (d) => { d.rules[0].aggregate = 'average'; }],
+    ['a bound without its unit', (d) => { const b = d.rules[0].max || d.rules[0].min; delete b.uom; }],
+    ['a cited standard without its year', (d) => { d.rules[0].standard = { organization: 'NFPA', designator: 'NFPA 70', clause: '358.26' }; }],
+    ['a cited standard with an edition in place of its year', (d) => { d.rules[0].standard = { organization: 'NFPA', designator: 'NFPA 70', edition: '2017', clause: '358.26' }; }],
+    ['a cited standard whose year is not four digits', (d) => { d.rules[0].standard = { organization: 'NFPA', designator: 'NFPA 70', year: '17', clause: '358.26' }; }],
+    ['a scope outside its list', (d) => { d.rules[0].scope = 'per-piece'; }],
+  ],
+};
+for (const [record, defects] of Object.entries(SEEDED)) {
+  for (const schema of files.filter((rel) => recordOf(rel) === record && !uncompiled.has(rel))) {
+    const example = manifest.find((e) => e.schema === schema && existsSync(join(ROOT, e.example)));
+    if (!example) continue;
+    const v = ajv.getSchema(idOf(schema));
+    if (!v(load(example.example))) continue; // its example's own failure is reported in 4
+    for (const [what, change] of defects) {
+      const doc = load(example.example);
+      change(doc);
+      if (v(doc)) fail(schema, `accepts ${what}`);
+    }
+  }
 }
 
 // 5. Public text names the standard and the published standards it relates to, nothing internal to any steward.

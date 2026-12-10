@@ -1,0 +1,213 @@
+#######################################################################
+# Open Assemblies -- assembly rule, 0.1.0
+# The source of https://openassemblies.org/assembly-rule/0.1.0/assembly-rule.schema.json
+# and of its AAS submodel template, both generated from this aspect model.
+# Entities and characteristics that are shared definitions -- the record's
+# identifier, the basis of a value, units and quantities -- are bound to
+# them at their pinned versions; see each one's description. The generator
+# adds the rule its descriptions state: a rule carries max, min or both.
+#######################################################################
+@prefix samm: <urn:samm:org.eclipse.esmf.samm:meta-model:2.1.0#> .
+@prefix samm-c: <urn:samm:org.eclipse.esmf.samm:characteristic:2.1.0#> .
+@prefix samm-e: <urn:samm:org.eclipse.esmf.samm:entity:2.1.0#> .
+@prefix unit: <urn:samm:org.eclipse.esmf.samm:unit:2.1.0#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <urn:samm:org.openassemblies.assembly-rule:0.1.0#> .
+
+:AssemblyRule a samm:Aspect ;
+   samm:preferredName "Assembly rule"@en ;
+   samm:description "The rules a design states over a run of an assembly, not on one value: for each rule, the stretch of the run it applies to (its scope), how it combines the values of one field across that stretch (its aggregate), the field it reads, its upper and lower bounds as quantities, the basis of the bounds and the standard they are read from, cited in the one shape Open Assemblies cites a standard in. A run is the governed assembly type repeated along a path, as conduit runs between pull points or a hanger repeats along a run. Where a specification limit bounds one value of one occurrence, an assembly rule bounds what the values add up to or how far apart they are, such as the total bend angle between pull points or the spacing between consecutive supports. No bound is assumed: a rule's bound is read from its basis, and a figure not yet read from its standard is sample data marked so in its basis. Two rules hold across records, and every consumer applies them: a bound's unit is the unit of the field it aggregates (DD for an angle summed, the length unit of the run for a distance), and a count is a bound in C62 (Open Assemblies)."@en ;
+   samm:properties ( :recordId :governs :rules ) ;
+   samm:operations ( ) ;
+   samm:events ( ) .
+
+# ---- top-level properties -------------------------------------------
+
+:recordId a samm:Property ;
+   samm:preferredName "Record ID"@en ;
+   samm:description "The assembly rule record's own identifier: an https URI on a domain its issuer controls, never changed and never reused. A revised set of rules is a new record with its own identifier."@en ;
+   samm:characteristic :RecordId ;
+   samm:exampleValue "https://id.example.org/assembly-rules/conduit-offset-emt-1in-rules"^^xsd:anyURI .
+
+:governs a samm:Property ;
+   samm:preferredName "Governs"@en ;
+   samm:description "The assembly record the rules apply to, and the runs of it along a path: its identifier and the Open Assemblies assembly-record version it is stated against."@en ;
+   samm:characteristic :GovernedRecordCharacteristic .
+
+:rules a samm:Property ;
+   samm:preferredName "Rules"@en ;
+   samm:description "The rules, each over one scope, one aggregate and one field."@en ;
+   samm:characteristic :Rules .
+
+# ---- characteristics ------------------------------------------------
+
+:RecordId a samm:Characteristic ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json."@en ;
+   samm:dataType xsd:anyURI .
+
+:Uri a samm:Characteristic ;
+   samm:dataType xsd:anyURI .
+
+:Text a samm:Characteristic ;
+   samm:dataType xsd:string .
+
+:NonEmptyText a samm-c:Trait ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:LengthConstraint ;
+      samm-c:minValue "1"^^xsd:nonNegativeInteger ;
+   ] .
+
+:Decimal a samm:Characteristic ;
+   samm:dataType xsd:decimal .
+
+:UnitOfMeasure a samm:Characteristic ;
+   samm:description "A UN/CEFACT Recommendation 20 common code (bound to the open standard's units definition)."@en ;
+   samm:dataType xsd:string .
+
+:TextList a samm-c:List ;
+   samm:dataType xsd:string .
+
+:BasisKind a samm-c:Enumeration ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "measured" "derived" "default" "substituted" ) .
+
+:Version a samm-c:Trait ;
+   samm:description "A semantic version, major.minor.patch."@en ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^[0-9]+\\.[0-9]+\\.[0-9]+$" ;
+   ] .
+
+:Scope a samm-c:Enumeration ;
+   samm:description "The stretch of a run a rule applies to: between-pull-points, the run from one pull point (a box, fitting or end where the cable is pulled) to the next; between-consecutive-supports, the run from one support to the next. The standard may widen the list in a later version."@en ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "between-pull-points" "between-consecutive-supports" ) .
+
+:Aggregate a samm-c:Enumeration ;
+   samm:description "How a rule combines the field's values over its scope: sum, the values added; maximum, the largest value; count, how many values there are; distance-between, the distance along the run between consecutive occurrences."@en ;
+   samm:dataType xsd:string ;
+   samm-c:values ( "sum" "maximum" "count" "distance-between" ) .
+
+:FieldName a samm-c:Trait ;
+   samm:description "An assembly-record field, by its path in the record: bend.angle, bend.rotation, bend.centerlineRadius and bend.straightBefore for that field of every bend in scope; placement for where each repeat of the governed assembly sits along the run, the point distance-between is measured from; occurrence.placement for an occurrence's placement within the assembly."@en ;
+   samm-c:baseCharacteristic :Text ;
+   samm-c:constraint [
+      a samm-c:RegularExpressionConstraint ;
+      samm:value "^[a-z][A-Za-z0-9]*(\\.[a-z][A-Za-z0-9]*)*$" ;
+   ] .
+
+:GovernedRecordCharacteristic a samm:Characteristic ;
+   samm:dataType :GovernedRecord .
+
+:RuleList a samm-c:List ;
+   samm:dataType :Rule .
+
+:Rules a samm-c:Trait ;
+   samm-c:baseCharacteristic :RuleList ;
+   samm-c:constraint [
+      a samm-c:LengthConstraint ;
+      samm-c:minValue "1"^^xsd:nonNegativeInteger ;
+   ] .
+
+:QuantityCharacteristic a samm:Characteristic ;
+   samm:dataType :Quantity .
+
+:BasisCharacteristic a samm:Characteristic ;
+   samm:dataType :Basis .
+
+:CitationCharacteristic a samm:Characteristic ;
+   samm:description "Bound to the specification limit record's citation of a standard, https://openassemblies.org/specification-limit/0.2.0/specification-limit.schema.json#/definitions/Citation: organisation, designator, year and, optionally, clause."@en ;
+   samm:dataType :Citation .
+
+# ---- entities -------------------------------------------------------
+
+:GovernedRecord a samm:Entity ;
+   samm:description "The assembly record an assembly rule record governs."@en ;
+   samm:properties ( :governedRecordId :version ) .
+
+:governedRecordId a samm:Property ;
+   samm:payloadName "recordId" ;
+   samm:description "The governed assembly record's identifier: its materialDefinitionId."@en ;
+   samm:characteristic :Uri ;
+   samm:exampleValue "https://id.example.org/assemblies/conduit-offset-emt-1in"^^xsd:anyURI .
+
+:version a samm:Property ;
+   samm:description "The Open Assemblies assembly-record version the governed record is stated against, such as 0.5.0."@en ;
+   samm:characteristic :Version ;
+   samm:exampleValue "0.5.0" .
+
+:Rule a samm:Entity ;
+   samm:description "One rule over a run: its scope, its aggregate over one field, max, min or both as quantities in the aggregate's unit, the basis of the bounds and, where they are read from a published standard, the standard by organisation, designator, year and clause. A rule carries max, min or both; one bound alone is a one-sided rule."@en ;
+   samm:properties ( :scope :aggregate :field [ samm:property :max ; samm:optional true ] [ samm:property :min ; samm:optional true ] :basis [ samm:property :standard ; samm:optional true ] ) .
+
+:scope a samm:Property ;
+   samm:characteristic :Scope .
+
+:aggregate a samm:Property ;
+   samm:characteristic :Aggregate .
+
+:field a samm:Property ;
+   samm:description "The assembly-record field the rule reads, by its path in the record."@en ;
+   samm:characteristic :FieldName .
+
+:max a samm:Property ;
+   samm:preferredName "Maximum"@en ;
+   samm:description "The upper bound on the aggregate: the largest value that conforms."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:min a samm:Property ;
+   samm:preferredName "Minimum"@en ;
+   samm:description "The lower bound on the aggregate: the smallest value that conforms."@en ;
+   samm:characteristic :QuantityCharacteristic .
+
+:basis a samm:Property ;
+   samm:description "Where the bounds come from: default, read from the published standard this rule cites; substituted, sample data not yet read from a standard, with its source saying so."@en ;
+   samm:characteristic :BasisCharacteristic .
+
+:standard a samm:Property ;
+   samm:description "The published standard the bounds are read from, cited as a specification limit's classRef cites one: organisation, designator, the year of the edition, and the clause or table."@en ;
+   samm:characteristic :CitationCharacteristic .
+
+:Citation a samm:Entity ;
+   samm:description "Bound to https://openassemblies.org/specification-limit/0.2.0/specification-limit.schema.json#/definitions/Citation."@en ;
+   samm:properties ( :organization :designator :year [ samm:property :clause ; samm:optional true ] ) .
+
+:organization a samm:Property ;
+   samm:characteristic :Text .
+
+:designator a samm:Property ;
+   samm:characteristic :Text .
+
+:year a samm:Property ;
+   samm:characteristic :Text .
+
+:clause a samm:Property ;
+   samm:characteristic :Text .
+
+:Basis a samm:Entity ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/0.8.0/flow/flow-common.schema.json#/definitions/basis."@en ;
+   samm:properties ( :kind [ samm:property :eventIds ; samm:optional true ] [ samm:property :method ; samm:optional true ] [ samm:property :source ; samm:optional true ] ) .
+
+:kind a samm:Property ;
+   samm:characteristic :BasisKind .
+
+:eventIds a samm:Property ;
+   samm:characteristic :TextList .
+
+:method a samm:Property ;
+   samm:characteristic :Text .
+
+:source a samm:Property ;
+   samm:characteristic :Text .
+
+:Quantity a samm:Entity ;
+   samm:description "Bound to https://schemas.ectropy.ai/v/2.0.0/_definitions/units.schema.json#/definitions/quantity."@en ;
+   samm:properties ( :quantityValue :uom ) .
+
+:quantityValue a samm:Property ;
+   samm:characteristic :Decimal .
+
+:uom a samm:Property ;
+   samm:characteristic :UnitOfMeasure .

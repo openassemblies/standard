@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0
+
+`specification-limit` 0.2.0, additive: every 0.1.0 record is a valid 0.2.0 record. A limit can name every value of a bend:
+
+- A bend target's `field` names any of the assembly record's bend fields: `angle`, `centerlineRadius`, `rotation` or `straightBefore`. A limit on `centerlineRadius` or `straightBefore` is in the nominal's length unit, one on `angle` or `rotation` in degrees (DD). A bend target resolves only when the governed record's bend states the field it names. The four cross-record rules of 0.1.0 apply unchanged.
+- A design release carries a 0.2.0 record as a file of role `other` and format `specification-limit-0.2.0`.
+- One citation of a standard, `Citation` (organisation, designator, year, optional clause), defined once: `classRef` is a `Citation` and the class within it, and the assembly rule cites its standard as a `Citation`. Every 0.1.0 `classRef` validates unchanged.
+
+`design-change` 0.1.0 and `design-release` 0.1.0, new records: what changed in a design and why, who authored and approved it, and the release of one record at one version, its files and its state. Only an approved change releases a design; a superseded release names its successor; neither record is ever edited. Each record's own identifier is the shared record identifier.
+
+`assembly-rule` 0.1.0, a new record: a rule over a run of an assembly -- its scope, an aggregate over one field, its bounds as quantities, their basis and the standard they are read from, cited as specification-limit 0.2.0's `Citation`.
+
+The conduit offset's limits example adds a minimum centreline radius on bend 1, read from NFPA 70 (2017) Chapter 9 Table 2, and is stated against 0.2.0. New examples: the trapeze hanger released at release 1 by its first change, then a change that widens its channel and release 2 superseding release 1, each release carrying the limit record; the conduit offset's total bend angle between pull points (NFPA 70 (2017) 358.26); and a trapeze hanger support spacing whose figure is sample data. The check proves each record's schema on seeded defects. `assembly-record` is unchanged.
+
 ## 0.6.0
 
 `specification-limit` 0.1.0, a new record: the limits a design states on the values of one assembly record, issued by the design release that carries it, apart from the record it governs. `assembly-record` is unchanged.

@@ -1,0 +1,64 @@
+{
+  "changeId": "https://id.example.org/design-changes/trapeze-hanger-001-widen-channel",
+  "title": "Trapeze hanger 001: the channel widened",
+  "reason": "The channel is widened, so the assembly record changes and its native and STEP AP242 files are regenerated; the limits on the rod cut lengths are carried unchanged. Sample data for this example, illustrative only: the native and STEP AP242 files are not part of this example, so their uri, sha256 and sizeBytes are made up to show the record's shape; so is the widened assembly record's version, which names no file in this example.",
+  "records": [
+    {
+      "recordId": "https://id.example.org/assemblies/trapeze-hanger-001",
+      "before": {
+        "version": "sha256:fb1d28de60ca6b7f42b2f516ca5b020906c7b63b056731c486a081fca50b7a87"
+      },
+      "after": {
+        "version": "sha256:e71aecffc327f973dfbfb3077af013b478094bbd57196ea092343d514d9a607c"
+      },
+      "summary": "the channel widened"
+    }
+  ],
+  "files": [
+    {
+      "role": "native",
+      "before": {
+        "uri": "https://id.example.org/files/trapeze-hanger-001-r1.brep",
+        "sha256": "c2e0454fb1374e1161f2714aed63c2118a1cbb8ea06fc684fb3ebc258bb5b921",
+        "contentType": "application/octet-stream",
+        "sizeBytes": 16000,
+        "format": "occt-brep"
+      },
+      "after": {
+        "uri": "https://id.example.org/files/trapeze-hanger-001-r2.brep",
+        "sha256": "4a9bf74930cd226a045212272d4c5291f09727ca42fa989d986fca0158697953",
+        "contentType": "application/octet-stream",
+        "sizeBytes": 16400,
+        "format": "occt-brep"
+      }
+    },
+    {
+      "role": "step-ap242",
+      "before": {
+        "uri": "https://id.example.org/files/trapeze-hanger-001-r1.step",
+        "sha256": "7b26f6af93529d567aa122588b0532edd9e42f1b2910670b3824383f2f928c07",
+        "contentType": "model/step",
+        "sizeBytes": 95000,
+        "format": "step-ap242"
+      },
+      "after": {
+        "uri": "https://id.example.org/files/trapeze-hanger-001-r2.step",
+        "sha256": "8bd2b1cb64f9bc112b14d349325e4a0f3bbd82113a9f1b3615b133799f8479bd",
+        "contentType": "model/step",
+        "sizeBytes": 97000,
+        "format": "step-ap242"
+      }
+    }
+  ],
+  "author": {
+    "kind": "person",
+    "name": "Example design engineer"
+  },
+  "approver": {
+    "kind": "person",
+    "name": "Example engineer of record"
+  },
+  "date": "2026-12-01",
+  "decidedOn": "2026-12-02",
+  "status": "approved"
+}

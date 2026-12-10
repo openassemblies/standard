@@ -1,0 +1,337 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openassemblies.org/design-release/0.1.0/design-release.schema.json",
+  "title": "Design Release",
+  "version": "0.1.0",
+  "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#DesignRelease",
+  "description": "A design release: one record at one version and its state -- draft, released or superseded -- naming the approved design change that released it and, once superseded, the release that replaced it. Only an approved change releases a design. A release carries the design's files by file reference (uri, sha256, contentType, format); a released or superseded design holds its native CAD file and its neutral STEP AP242 export (role and format step-ap242), and a reader checks each file against its sha256 before relying on it. The record and its version are named as a design change names them. A specification limit record is carried as a file of role other, media type application/json and format specification-limit-<version>, for the record it governs. A release record is never edited: a later state of the design is a new release, and a superseded release names its successor (Open Assemblies).",
+  "type": "object",
+  "properties": {
+    "releaseId": {
+      "description": "The release's own identifier: an https URI on a domain its issuer controls, never changed and never reused.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#releaseId",
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecordId"
+        }
+      ]
+    },
+    "title": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#title",
+      "allOf": [
+        {
+          "$ref": "#/definitions/NonEmptyText"
+        }
+      ]
+    },
+    "record": {
+      "description": "The record released, at the version released.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#record",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ReleasedRecordCharacteristic"
+        }
+      ]
+    },
+    "state": {
+      "description": "draft: not yet released; released: the record at this version is design truth; superseded: a later release replaced it.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#state",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ReleaseState"
+        }
+      ]
+    },
+    "changeRef": {
+      "description": "The approved design change that released this record at this version, by its changeId.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#changeRef",
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecordId"
+        }
+      ]
+    },
+    "supersededBy": {
+      "description": "The release that replaced this one, by its releaseId.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#supersededBy",
+      "allOf": [
+        {
+          "$ref": "#/definitions/RecordId"
+        }
+      ]
+    },
+    "files": {
+      "description": "The design's files. A released or superseded design holds its native file and its STEP AP242 export.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#files",
+      "allOf": [
+        {
+          "$ref": "#/definitions/ReleaseFiles"
+        }
+      ]
+    },
+    "date": {
+      "description": "The date the release record was raised, ISO 8601.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#date",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Day"
+        }
+      ]
+    },
+    "releasedOn": {
+      "description": "The date the record at this version was released, ISO 8601.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#releasedOn",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Day"
+        }
+      ]
+    },
+    "notes": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#notes",
+      "allOf": [
+        {
+          "$ref": "#/definitions/NonEmptyText"
+        }
+      ]
+    }
+  },
+  "required": [
+    "releaseId",
+    "record",
+    "state",
+    "files",
+    "date"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "released",
+              "superseded"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "changeRef",
+          "releasedOn"
+        ],
+        "properties": {
+          "files": {
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "role"
+                  ],
+                  "properties": {
+                    "role": {
+                      "const": "native"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "role",
+                    "file"
+                  ],
+                  "properties": {
+                    "role": {
+                      "const": "step-ap242"
+                    },
+                    "file": {
+                      "type": "object",
+                      "required": [
+                        "format"
+                      ],
+                      "properties": {
+                        "format": {
+                          "const": "step-ap242"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "superseded"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "supersededBy"
+        ]
+      }
+    }
+  ],
+  "definitions": {
+    "Count": {
+      "type": "integer",
+      "minimum": 0,
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#Count"
+    },
+    "Day": {
+      "type": "string",
+      "format": "date",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#Day"
+    },
+    "FileReferenceCharacteristic": {
+      "$ref": "https://schemas.ectropy.ai/v/0.1.0/_definitions/file-reference.schema.json"
+    },
+    "FileRole": {
+      "$ref": "https://openassemblies.org/design-change/0.1.0/design-change.schema.json#/definitions/FileRole"
+    },
+    "NonEmptyText": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#NonEmptyText",
+      "minLength": 1
+    },
+    "RecordId": {
+      "$ref": "https://schemas.ectropy.ai/v/1.0.0/_definitions/record-id.schema.json"
+    },
+    "RecordVersion": {
+      "$ref": "https://openassemblies.org/design-change/0.1.0/design-change.schema.json#/definitions/RecordVersion"
+    },
+    "ReleaseFile": {
+      "description": "One file of the design: its role, the part record it shapes where the released record is an assembly of several, and its file reference.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#ReleaseFile",
+      "type": "object",
+      "properties": {
+        "role": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#role",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FileRole"
+            }
+          ]
+        },
+        "partRef": {
+          "description": "The part record the file shapes, where the released record is an assembly of several.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#partRef",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Uri"
+            }
+          ]
+        },
+        "file": {
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#file",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FileReferenceCharacteristic"
+            }
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "ReleaseFiles": {
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#ReleaseFiles",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ReleaseFile"
+      },
+      "minItems": 1
+    },
+    "ReleaseState": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#ReleaseState",
+      "enum": [
+        "draft",
+        "released",
+        "superseded"
+      ]
+    },
+    "ReleasedRecordCharacteristic": {
+      "description": "The record a release releases: its identifier, where it is held, and the version released.",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#ReleasedRecordCharacteristic",
+      "type": "object",
+      "properties": {
+        "recordId": {
+          "description": "The record's own identifier (an assembly or part record's materialDefinitionId, a configuration's id).",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#recordId",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Uri"
+            }
+          ]
+        },
+        "repo": {
+          "description": "The repository holding the record, owner/name.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#repo",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Repository"
+            }
+          ]
+        },
+        "path": {
+          "description": "The record file's path in its repository.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#path",
+          "allOf": [
+            {
+              "$ref": "#/definitions/NonEmptyText"
+            }
+          ]
+        },
+        "version": {
+          "description": "The version released, as a design change names it.",
+          "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#version",
+          "allOf": [
+            {
+              "$ref": "#/definitions/RecordVersion"
+            }
+          ]
+        }
+      },
+      "required": [
+        "recordId",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "Repository": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#Repository",
+      "description": "A repository, owner/name.",
+      "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$"
+    },
+    "Text": {
+      "type": "string",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#Text"
+    },
+    "Uri": {
+      "type": "string",
+      "format": "uri",
+      "x-samm-aspect-model-urn": "urn:samm:org.openassemblies.design-release:0.1.0#Uri"
+    }
+  }
+}

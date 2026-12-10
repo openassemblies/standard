@@ -1,0 +1,1400 @@
+{
+  "assetAdministrationShells" : [ {
+    "modelType" : "AssetAdministrationShell",
+    "assetInformation" : {
+      "assetKind" : "Type",
+      "globalAssetId" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#AssemblyRule"
+    },
+    "submodels" : [ {
+      "keys" : [ {
+        "type" : "Submodel",
+        "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#AssemblyRule/submodel"
+      } ],
+      "type" : "ModelReference"
+    } ],
+    "administration" : { },
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#AssemblyRule",
+    "description" : [ {
+      "language" : "en",
+      "text" : "defaultAdminShell"
+    } ],
+    "idShort" : "defaultAdminShell"
+  } ],
+  "conceptDescriptions" : [ {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The rules a design states over a run of an assembly, not on one value: for each rule, the stretch of the run it applies to (its scope), how it combines the values of one field across that stretch (its aggregate), the field it reads, its upper and lower bounds as quantities, the basis of the bounds and the standard they are read from, cited in the one shape Open Assemblies cites a standard in. A run is the governed assembly type repeated along a path, as conduit runs between pull points or a hanger repeats along a run. Where a specification limit bounds one value of one occurrence, an assembly rule bounds what the values add up to or how far apart they are, such as the total bend angle between pull points or the spacing between consecutive supports. No bound is assumed: a rule's bound is read from its basis, and a figure not yet read from its standard is sample data marked so in its basis. Two rules hold across records, and every consumer applies them: a bound's unit is the unit of the field it aggregates (DD for an angle summed, the length unit of the run for a distance), and a count is a bound in C62 (Open Assemblies)."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Assembly rule"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#AssemblyRule",
+    "category" : "APPLICATION_CLASS",
+    "description" : [ {
+      "language" : "en",
+      "text" : "The rules a design states over a run of an assembly, not on one value: for each rule, the stretch of the run it applies to (its scope), how it combines the values of one field across that stretch (its aggregate), the field it reads, its upper and lower bounds as quantities, the basis of the bounds and the standard they are read from, cited in the one shape Open Assemblies cites a standard in. A run is the governed assembly type repeated along a path, as conduit runs between pull points or a hanger repeats along a run. Where a specification limit bounds one value of one occurrence, an assembly rule bounds what the values add up to or how far apart they are, such as the total bend angle between pull points or the spacing between consecutive supports. No bound is assumed: a rule's bound is read from its basis, and a figure not yet read from its standard is sample data marked so in its basis. Two rules hold across records, and every consumer applies them: a bound's unit is the unit of the field it aggregates (DD for an angle summed, the length unit of the run for a distance), and a count is a bound in C62 (Open Assemblies)."
+    } ],
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Assembly rule"
+    } ],
+    "idShort" : "AssemblyRule"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The assembly rule record's own identifier: an https URI on a domain its issuer controls, never changed and never reused. A revised set of rules is a new record with its own identifier."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Record ID"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#recordId",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Record ID"
+    } ],
+    "idShort" : "recordId"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The governed assembly record's identifier: its materialDefinitionId."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "governedRecordId"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#governedRecordId",
+    "idShort" : "governedRecordId"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The Open Assemblies assembly-record version the governed record is stated against, such as 0.5.0."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "version"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#version",
+    "idShort" : "version"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The assembly record the rules apply to, and the runs of it along a path: its identifier and the Open Assemblies assembly-record version it is stated against."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Governs"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#governs",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Governs"
+    } ],
+    "idShort" : "governs"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "scope"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "scope"
+        } ],
+        "valueList" : {
+          "valueReferencePairs" : [ {
+            "value" : "between-pull-points",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Scope:_between-pull-pointsf743c6c3"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "between-consecutive-supports",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Scope:_between-consecutive-supportsa63b0636"
+              } ],
+              "type" : "ModelReference"
+            }
+          } ]
+        }
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#scope",
+    "idShort" : "scope"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "aggregate"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "aggregate"
+        } ],
+        "valueList" : {
+          "valueReferencePairs" : [ {
+            "value" : "sum",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Aggregate:_sum09f5ffef"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "maximum",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Aggregate:_maximum8a64ff09"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "count",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Aggregate:_count6c35493a"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "distance-between",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Aggregate:_distance-between6b372538"
+              } ],
+              "type" : "ModelReference"
+            }
+          } ]
+        }
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#aggregate",
+    "idShort" : "aggregate"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The assembly-record field the rule reads, by its path in the record."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "field"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#field",
+    "idShort" : "field"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "INTEGER_MEASURE",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "quantityValue"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "quantityValue"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#quantityValue",
+    "idShort" : "quantityValue"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "uom"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "uom"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#uom",
+    "idShort" : "uom"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The upper bound on the aggregate: the largest value that conforms."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Maximum"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#max",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Maximum"
+    } ],
+    "idShort" : "max"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The lower bound on the aggregate: the smallest value that conforms."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Minimum"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#min",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Minimum"
+    } ],
+    "idShort" : "min"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "kind"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "kind"
+        } ],
+        "valueList" : {
+          "valueReferencePairs" : [ {
+            "value" : "measured",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#BasisKind:_measured6a5cc68c"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "derived",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#BasisKind:_derived08f0be88"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "default",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#BasisKind:_default37a8eec1"
+              } ],
+              "type" : "ModelReference"
+            }
+          }, {
+            "value" : "substituted",
+            "valueId" : {
+              "keys" : [ {
+                "type" : "ConceptDescription",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#BasisKind:_substituted40961b2f"
+              } ],
+              "type" : "ModelReference"
+            }
+          } ]
+        }
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#kind",
+    "idShort" : "kind"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "eventIds"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "eventIds"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#eventIds",
+    "idShort" : "eventIds"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "method"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "method"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#method",
+    "idShort" : "method"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "source"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "source"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#source",
+    "idShort" : "source"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "Where the bounds come from: default, read from the published standard this rule cites; substituted, sample data not yet read from a standard, with its source saying so."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "basis"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#basis",
+    "idShort" : "basis"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "organization"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "organization"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#organization",
+    "idShort" : "organization"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "designator"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "designator"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#designator",
+    "idShort" : "designator"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "year"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "year"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#year",
+    "idShort" : "year"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "clause"
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "clause"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#clause",
+    "idShort" : "clause"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The published standard the bounds are read from, cited as a specification limit's classRef cites one: organisation, designator, the year of the edition, and the clause or table."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "standard"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#standard",
+    "idShort" : "standard"
+  }, {
+    "modelType" : "ConceptDescription",
+    "embeddedDataSpecifications" : [ {
+      "dataSpecification" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "dataSpecificationContent" : {
+        "modelType" : "DataSpecificationIec61360",
+        "dataType" : "STRING",
+        "definition" : [ {
+          "language" : "en",
+          "text" : "The rules, each over one scope, one aggregate and one field."
+        } ],
+        "preferredName" : [ {
+          "language" : "en",
+          "text" : "Rules"
+        } ]
+      }
+    } ],
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#rules",
+    "displayName" : [ {
+      "language" : "en",
+      "text" : "Rules"
+    } ],
+    "idShort" : "rules"
+  } ],
+  "submodels" : [ {
+    "modelType" : "Submodel",
+    "kind" : "Template",
+    "semanticId" : {
+      "keys" : [ {
+        "type" : "GlobalReference",
+        "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#AssemblyRule"
+      } ],
+      "type" : "ExternalReference"
+    },
+    "administration" : { },
+    "id" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#AssemblyRule/submodel",
+    "description" : [ {
+      "language" : "en",
+      "text" : "The rules a design states over a run of an assembly, not on one value: for each rule, the stretch of the run it applies to (its scope), how it combines the values of one field across that stretch (its aggregate), the field it reads, its upper and lower bounds as quantities, the basis of the bounds and the standard they are read from, cited in the one shape Open Assemblies cites a standard in. A run is the governed assembly type repeated along a path, as conduit runs between pull points or a hanger repeats along a run. Where a specification limit bounds one value of one occurrence, an assembly rule bounds what the values add up to or how far apart they are, such as the total bend angle between pull points or the spacing between consecutive supports. No bound is assumed: a rule's bound is read from its basis, and a figure not yet read from its standard is sample data marked so in its basis. Two rules hold across records, and every consumer applies them: a bound's unit is the unit of the field it aggregates (DD for an angle summed, the length unit of the run for a distance), and a count is a bound in C62 (Open Assemblies)."
+    } ],
+    "idShort" : "AssemblyRule",
+    "submodelElements" : [ {
+      "modelType" : "Property",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#recordId"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "value" : "https://id.example.org/assembly-rules/conduit-offset-emt-1in-rules",
+      "valueType" : "xs:anyURI",
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      }, {
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/ExampleValue",
+        "value" : "https://id.example.org/assembly-rules/conduit-offset-emt-1in-rules",
+        "valueType" : "xs:string"
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Record ID"
+      } ],
+      "idShort" : "recordId"
+    }, {
+      "modelType" : "SubmodelElementCollection",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#GovernedRecord"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      }, {
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/ExampleValue",
+        "value" : "0.5.0",
+        "valueType" : "xs:string"
+      } ],
+      "description" : [ {
+        "language" : "en",
+        "text" : "The assembly record the rules apply to, and the runs of it along a path: its identifier and the Open Assemblies assembly-record version it is stated against."
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Governs"
+      } ],
+      "idShort" : "governs",
+      "value" : [ {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#governedRecordId"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "value" : "https://id.example.org/assemblies/conduit-offset-emt-1in",
+        "valueType" : "xs:anyURI",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        }, {
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/ExampleValue",
+          "value" : "https://id.example.org/assemblies/conduit-offset-emt-1in",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "recordId"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#version"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "value" : "0.5.0",
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        }, {
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/ExampleValue",
+          "value" : "0.5.0",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "version"
+      } ]
+    }, {
+      "modelType" : "SubmodelElementCollection",
+      "semanticId" : {
+        "keys" : [ {
+          "type" : "GlobalReference",
+          "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Rule"
+        } ],
+        "type" : "ExternalReference"
+      },
+      "qualifiers" : [ {
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "kind" : "TemplateQualifier",
+        "type" : "SMT/Cardinality",
+        "value" : "One",
+        "valueType" : "xs:string"
+      } ],
+      "description" : [ {
+        "language" : "en",
+        "text" : "The rules, each over one scope, one aggregate and one field."
+      } ],
+      "displayName" : [ {
+        "language" : "en",
+        "text" : "Rules"
+      } ],
+      "idShort" : "rules",
+      "value" : [ {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#scope"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "scope"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#aggregate"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "aggregate"
+      }, {
+        "modelType" : "Property",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#field"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "valueType" : "xs:string",
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "idShort" : "field"
+      }, {
+        "modelType" : "SubmodelElementCollection",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Quantity"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "ZeroToOne",
+          "valueType" : "xs:string"
+        } ],
+        "description" : [ {
+          "language" : "en",
+          "text" : "The upper bound on the aggregate: the largest value that conforms."
+        } ],
+        "displayName" : [ {
+          "language" : "en",
+          "text" : "Maximum"
+        } ],
+        "idShort" : "max",
+        "value" : [ {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#quantityValue"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:decimal",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "quantityValue"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#uom"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "uom"
+        } ]
+      }, {
+        "modelType" : "SubmodelElementCollection",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Quantity"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "ZeroToOne",
+          "valueType" : "xs:string"
+        } ],
+        "description" : [ {
+          "language" : "en",
+          "text" : "The lower bound on the aggregate: the smallest value that conforms."
+        } ],
+        "displayName" : [ {
+          "language" : "en",
+          "text" : "Minimum"
+        } ],
+        "idShort" : "min",
+        "value" : [ {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#quantityValue"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:decimal",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "quantityValue"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#uom"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "uom"
+        } ]
+      }, {
+        "modelType" : "SubmodelElementCollection",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Basis"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "One",
+          "valueType" : "xs:string"
+        } ],
+        "description" : [ {
+          "language" : "en",
+          "text" : "Where the bounds come from: default, read from the published standard this rule cites; substituted, sample data not yet read from a standard, with its source saying so."
+        } ],
+        "idShort" : "basis",
+        "value" : [ {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#kind"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "kind"
+        }, {
+          "modelType" : "SubmodelElementList",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#eventIds"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToMany",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "eventIds",
+          "orderRelevant" : false,
+          "typeValueListElement" : "SubmodelElementCollection",
+          "value" : [ {
+            "modelType" : "Property",
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#eventIds"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "valueType" : "xs:string"
+          } ]
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#method"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToOne",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "method"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#source"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToOne",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "source"
+        } ]
+      }, {
+        "modelType" : "SubmodelElementCollection",
+        "semanticId" : {
+          "keys" : [ {
+            "type" : "GlobalReference",
+            "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#Citation"
+          } ],
+          "type" : "ExternalReference"
+        },
+        "qualifiers" : [ {
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "kind" : "TemplateQualifier",
+          "type" : "SMT/Cardinality",
+          "value" : "ZeroToOne",
+          "valueType" : "xs:string"
+        } ],
+        "description" : [ {
+          "language" : "en",
+          "text" : "The published standard the bounds are read from, cited as a specification limit's classRef cites one: organisation, designator, the year of the edition, and the clause or table."
+        } ],
+        "idShort" : "standard",
+        "value" : [ {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#organization"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "organization"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#designator"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "designator"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#year"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "One",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "year"
+        }, {
+          "modelType" : "Property",
+          "semanticId" : {
+            "keys" : [ {
+              "type" : "GlobalReference",
+              "value" : "urn:samm:org.openassemblies.assembly-rule:0.1.0#clause"
+            } ],
+            "type" : "ExternalReference"
+          },
+          "valueType" : "xs:string",
+          "qualifiers" : [ {
+            "semanticId" : {
+              "keys" : [ {
+                "type" : "GlobalReference",
+                "value" : "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0"
+              } ],
+              "type" : "ExternalReference"
+            },
+            "kind" : "TemplateQualifier",
+            "type" : "SMT/Cardinality",
+            "value" : "ZeroToOne",
+            "valueType" : "xs:string"
+          } ],
+          "idShort" : "clause"
+        } ]
+      } ]
+    } ]
+  } ]
+}

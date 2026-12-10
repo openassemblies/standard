@@ -48,6 +48,24 @@
         "kind": "substituted",
         "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published tolerance table or design, and not a recommendation. An angular design range on bend 2 of occurrence S1 (nominal 30 degrees in the governed record): a bend angle from 29 to 31 degrees conforms."
       }
+    },
+    {
+      "target": {
+        "occurrenceId": "S1",
+        "bend": {
+          "index": 1,
+          "field": "centerlineRadius"
+        }
+      },
+      "min": {
+        "value": 5.75,
+        "uom": "INH"
+      },
+      "definedAsLimit": true,
+      "basis": {
+        "kind": "default",
+        "source": "NFPA 70, National Electrical Code, 2017 edition, Chapter 9 Table 2, Radius of Conduit and Tubing Bends, one shot and full shoe benders: 1 in trade size, 5-3/4 in, the edition the governed record cites. A minimum centreline radius on bend 1 of occurrence S1 (5.75 in the governed record): a bend made to a smaller radius does not conform."
+      }
     }
   ]
 }

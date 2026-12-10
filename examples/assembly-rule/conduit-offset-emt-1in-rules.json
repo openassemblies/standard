@@ -1,0 +1,28 @@
+{
+  "recordId": "https://id.example.org/assembly-rules/conduit-offset-emt-1in-rules",
+  "governs": {
+    "recordId": "https://id.example.org/assemblies/conduit-offset-emt-1in",
+    "version": "0.3.1"
+  },
+  "rules": [
+    {
+      "scope": "between-pull-points",
+      "aggregate": "sum",
+      "field": "bend.angle",
+      "max": {
+        "value": 360,
+        "uom": "DD"
+      },
+      "basis": {
+        "kind": "default",
+        "source": "NFPA 70, National Electrical Code, 2017 edition, 358.26 Bends -- Number in One Run: not more than the equivalent of four quarter bends (360 degrees total) between pull points, the edition the governed record cites for its bend radius."
+      },
+      "standard": {
+        "organization": "NFPA",
+        "designator": "NFPA 70",
+        "year": "2017",
+        "clause": "358.26"
+      }
+    }
+  ]
+}

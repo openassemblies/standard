@@ -1,0 +1,45 @@
+{
+  "releaseId": "https://id.example.org/design-releases/trapeze-hanger-001-r2",
+  "title": "Trapeze hanger 001, release 2: the channel widened",
+  "record": {
+    "recordId": "https://id.example.org/assemblies/trapeze-hanger-001",
+    "version": "sha256:e71aecffc327f973dfbfb3077af013b478094bbd57196ea092343d514d9a607c"
+  },
+  "state": "released",
+  "changeRef": "https://id.example.org/design-changes/trapeze-hanger-001-widen-channel",
+  "files": [
+    {
+      "role": "native",
+      "file": {
+        "uri": "https://id.example.org/files/trapeze-hanger-001-r2.brep",
+        "sha256": "4a9bf74930cd226a045212272d4c5291f09727ca42fa989d986fca0158697953",
+        "contentType": "application/octet-stream",
+        "sizeBytes": 16400,
+        "format": "occt-brep"
+      }
+    },
+    {
+      "role": "step-ap242",
+      "file": {
+        "uri": "https://id.example.org/files/trapeze-hanger-001-r2.step",
+        "sha256": "8bd2b1cb64f9bc112b14d349325e4a0f3bbd82113a9f1b3615b133799f8479bd",
+        "contentType": "model/step",
+        "sizeBytes": 97000,
+        "format": "step-ap242"
+      }
+    },
+    {
+      "role": "other",
+      "file": {
+        "uri": "https://id.example.org/files/trapeze-hanger-001-limits.json",
+        "sha256": "2a206ed66790f5d4a8997cbce745d2b1493655e38b2f57067e6971a2f528987d",
+        "contentType": "application/json",
+        "sizeBytes": 1608,
+        "format": "specification-limit-0.1.0"
+      }
+    }
+  ],
+  "date": "2026-12-01",
+  "releasedOn": "2026-12-02",
+  "notes": "Sample data for this example, illustrative only: the native and STEP AP242 files are not part of this example, so their uri, sha256 and sizeBytes are made up to show the record's shape; so is the record's version. The limit record is carried unchanged from release 1, for the record it governs."
+}
