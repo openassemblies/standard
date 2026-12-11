@@ -230,6 +230,136 @@ for (const [record, defects] of Object.entries(SEEDED)) {
   }
 }
 
+// 4e. An assembly type's ranges and allowed parts (assembly-record 0.6.0) hold together under the rules the README
+// states and a schema cannot. Range rules: (1) a bound's and the increment's unit is the unit of the value it bounds,
+// and one range's figures share one unit -- degrees (DD) for a bend's angle and rotation, a length unit for its
+// straightBefore and centerlineRadius; (2) lower is below upper; (3) a set point lies within the bounds; (4) the
+// increment is above zero and the set point and upper are lower plus a whole number of increments, in decimal;
+// (5) a range is read only on an assembly type, only on an occurrence's parameters or bends, and only on a parameter
+// with a numeric value or none. Allowed-part rules: (7) the line's materialDefinitionId is a member of its
+// allowedParts; (10) allowedParts is read only on an assembly type. Each rule is proven on a seeded defect.
+// Figures are compared as decimals: each number is read as the shortest decimal that round-trips it (the figure as
+// written), scaled to integers, and never compared in binary floating point.
+const decimal = (n) => {
+  const m = /^(-?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/i.exec(String(n));
+  if (!m) return null;
+  let digits = BigInt(m[2] + (m[3] || ''));
+  let scale = (m[3] || '').length - Number(m[4] || 0);
+  if (scale < 0) { digits *= 10n ** BigInt(-scale); scale = 0; }
+  return { int: m[1] ? -digits : digits, scale };
+};
+const aligned = (...xs) => {
+  const scale = Math.max(...xs.map((x) => x.scale));
+  return xs.map((x) => x.int * 10n ** BigInt(scale - x.scale));
+};
+const LENGTH_UOMS = new Set((external.get('https://schemas.ectropy.ai/v/2.0.0/_definitions/units.schema.json')?.definitions?.lengthUom?.enum) || []);
+const BEND_UNIT = { angle: 'DD', rotation: 'DD', straightBefore: 'length', centerlineRadius: 'length' };
+const rangeRuleProblems = (range, at, { setPoint, unit, field }) => {
+  const out = [];
+  const figures = ['lower', 'upper', 'increment'].filter((k) => range[k] && typeof range[k] === 'object');
+  const uoms = new Set(figures.map((k) => range[k].uom));
+  if (uoms.size > 1) out.push(`${at} (rule 1) states its bounds and increment in more than one unit: ${[...uoms].join(', ')}`);
+  for (const k of figures) {
+    const u = range[k].uom;
+    if (unit && u !== unit) out.push(`${at}/${k} (rule 1) is in ${u}, the value it bounds in ${unit}`);
+    if (field && BEND_UNIT[field] === 'DD' && u !== 'DD') out.push(`${at}/${k} (rule 1) bounds a bend's ${field} in ${u}, not degrees (DD)`);
+    if (field && BEND_UNIT[field] === 'length' && !LENGTH_UOMS.has(u)) out.push(`${at}/${k} (rule 1) bounds a bend's ${field} in ${u}, not a length unit`);
+  }
+  const [lo, up, inc, sp] = [range.lower?.value, range.upper?.value, range.increment?.value, setPoint].map((v) => (typeof v === 'number' ? decimal(v) : null));
+  if (lo && up) {
+    const [a, b] = aligned(lo, up);
+    if (a === b) out.push(`${at} (rule 2) has lower equal to upper: a single value is stated as the value, not as a range`);
+    else if (a > b) out.push(`${at} (rule 2) has lower ${range.lower.value} above upper ${range.upper.value}`);
+  }
+  if (sp && lo && aligned(sp, lo)[0] < aligned(sp, lo)[1]) out.push(`${at} (rule 3) set point ${setPoint} is below lower ${range.lower.value}`);
+  if (sp && up && aligned(sp, up)[0] > aligned(sp, up)[1]) out.push(`${at} (rule 3) set point ${setPoint} is above upper ${range.upper.value}`);
+  if (inc) {
+    const [i] = aligned(inc);
+    if (i <= 0n) out.push(`${at} (rule 4) increment ${range.increment.value} is not above zero`);
+    else if (lo) {
+      for (const [what, v, raw] of [['set point', sp, setPoint], ['upper', up, range.upper?.value]]) {
+        if (!v) continue;
+        const [x, base, step] = aligned(v, lo, inc);
+        if ((x - base) % step !== 0n) out.push(`${at} (rule 4) ${what} ${raw} is not lower ${range.lower.value} plus a whole number of increments of ${range.increment.value}`);
+      }
+    }
+  }
+  return out;
+};
+const typeRecordProblems = (doc) => {
+  const out = [];
+  const isType = doc.identity?.assetKind === 'Type';
+  walk(doc, (node, path) => {
+    const at = `/${path.join('/')}`;
+    const onParameter = path.length === 6 && path[0] === 'hasPart' && path[2] === 'occurrences' && path[4] === 'parameters';
+    if ('range' in node) {
+      if (!isType) out.push(`${at}/range (rule 5) is on a record that is not an assembly type`);
+      if (!onParameter) out.push(`${at}/range (rule 5) is not on an occurrence's parameter`);
+      if ('textValue' in node || 'booleanValue' in node) out.push(`${at}/range (rule 5) is on a parameter whose value is not numeric`);
+      out.push(...rangeRuleProblems(node.range || {}, `${at}/range`, { setPoint: node.numericValue, unit: node.unit }));
+    }
+    if (Array.isArray(node.bendList)) {
+      node.bendList.forEach((bend, i) => {
+        if (!bend || !bend.ranges) return;
+        if (!isType) out.push(`${at}/bendList/${i}/ranges (rule 5) is on a record that is not an assembly type`);
+        for (const [field, range] of Object.entries(bend.ranges)) {
+          out.push(...rangeRuleProblems(range || {}, `${at}/bendList/${i}/ranges/${field}`, { setPoint: bend[field]?.value, unit: bend[field]?.uom, field }));
+        }
+      });
+    }
+    if ('allowedParts' in node) {
+      if (!isType) out.push(`${at}/allowedParts (rule 10) is on a record that is not an assembly type`);
+      if (Array.isArray(node.allowedParts) && !node.allowedParts.includes(node.materialDefinitionId)) out.push(`${at} (rule 7) materialDefinitionId ${node.materialDefinitionId} is not one of its allowedParts`);
+    }
+  });
+  return out;
+};
+for (const { example, schema } of manifest) if (recordOf(schema) === 'assembly-record' && existsSync(join(ROOT, example))) for (const p of typeRecordProblems(load(example))) fail(example, p);
+{
+  const RANGES = 'examples/assembly-record/panel-bay-type-ranges.json';
+  const BENDS = 'examples/assembly-record/conduit-kick-type-ranges.json';
+  const PARTS = 'examples/assembly-record/cut-border-tee-type-parts.json';
+  const SCHEMA = 'assembly-record/0.6.0/assembly-record.schema.json';
+  const present = [RANGES, BENDS, PARTS].every((ex) => existsSync(join(ROOT, ex))) && schemas[SCHEMA] && !uncompiled.has(SCHEMA);
+  if (!present) fail('scripts/check.mjs', `the range and allowed-part defects are seeded from ${RANGES}, ${BENDS} and ${PARTS} against ${SCHEMA}`);
+  else {
+    const v = ajv.getSchema(idOf(SCHEMA));
+    const seed = (example, change) => { const doc = load(example); change(doc); return doc; };
+    const track = (d) => d.hasPart[0].occurrences[0].parameters[0];
+    const bend = (d) => d.hasPart[0].occurrences[0].bends.bendList[0];
+    const mm = (value) => ({ value, uom: 'MMT' });
+    const schemaDefects = [
+      ['a range with neither lower nor upper', seed(RANGES, (d) => { track(d).range = { increment: mm(600) }; })],
+      ['a range with an increment and no lower', seed(RANGES, (d) => { delete track(d).range.lower; })],
+      ['a bound with no unit', seed(RANGES, (d) => { delete track(d).range.upper.uom; })],
+      ['a range carrying another property (a tolerance)', seed(RANGES, (d) => { track(d).range.tolerance = mm(1); })],
+      ['a bend range keyed finalStraight', seed(BENDS, (d) => { bend(d).ranges.finalStraight = { lower: { value: 6, uom: 'INH' } }; })],
+      ['a bend range keyed index', seed(BENDS, (d) => { bend(d).ranges.index = { lower: { value: 1, uom: 'C62' } }; })],
+      ['allowedParts of one member', seed(PARTS, (d) => { d.hasPart[0].allowedParts = [d.hasPart[0].materialDefinitionId]; })],
+      ['allowedParts naming a member twice', seed(PARTS, (d) => { d.hasPart[0].allowedParts.push(d.hasPart[0].allowedParts[0]); })],
+      ['allowedParts with a member that is not a URI', seed(PARTS, (d) => { d.hasPart[0].allowedParts[0] = 'steel-grid-cross-tee-2ft'; })],
+    ];
+    for (const [what, doc] of schemaDefects) if (v(doc)) fail(SCHEMA, `accepts ${what}`);
+    const ruleDefects = [
+      [1, 'a bound in INH on a parameter whose unit is MMT', seed(RANGES, (d) => { track(d).range.upper = { value: 48, uom: 'INH' }; })],
+      [2, 'lower 1200 MMT above upper 600 MMT', seed(RANGES, (d) => { track(d).range = { lower: mm(1200), upper: mm(600) }; delete track(d).numericValue; })],
+      [2, 'lower equal to upper', seed(RANGES, (d) => { track(d).range = { lower: mm(600), upper: mm(600) }; })],
+      [3, 'a set point of 1300 MMT outside 600 to 1200 MMT', seed(RANGES, (d) => { track(d).numericValue = 1300; delete track(d).range.increment; })],
+      [4, 'a set point of 900 MMT off a 600 MMT increment from 600 MMT', seed(RANGES, (d) => { track(d).numericValue = 900; })],
+      [4, 'an increment of 0 MMT', seed(RANGES, (d) => { track(d).range.increment = mm(0); })],
+      [5, 'a range on an Instance record', seed(RANGES, (d) => { d.identity.assetKind = 'Instance'; })],
+      [5, 'a range in assemblyAttributes', seed(RANGES, (d) => { d.assemblyAttributes = [{ ...track(d) }]; })],
+      [5, 'a range on a textValue parameter', seed(RANGES, (d) => { const p = track(d); delete p.numericValue; p.textValue = '600'; })],
+      [7, 'a materialDefinitionId outside its allowedParts', seed(PARTS, (d) => { d.hasPart[0].materialDefinitionId = 'https://id.example.org/parts/steel-grid-cross-tee-3ft'; })],
+      [10, 'allowedParts on an Instance record', seed(PARTS, (d) => { d.identity.assetKind = 'Instance'; })],
+    ];
+    for (const [rule, what, doc] of ruleDefects) {
+      if (!v(doc)) { fail('scripts/check.mjs', `the rule ${rule} defect "${what}" is refused by the schema, so it proves nothing about the rule`); continue; }
+      if (!typeRecordProblems(doc).some((p) => p.includes(`(rule ${rule})`))) fail('scripts/check.mjs', `accepts ${what} (rule ${rule})`);
+    }
+  }
+}
+
 // 5. Public text names the standard and the published standards it relates to, nothing internal to any steward.
 const PINNED_HOST = refs.base ? `(?!${refs.base.replace(/^https:\/\/schemas\./, '').replace(/[./]/g, (c) => `\\${c}`)})` : '';
 const FORBIDDEN = [

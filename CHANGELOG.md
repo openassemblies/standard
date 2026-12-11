@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0
+
+`assembly-record` 0.6.0, additive: every 0.5.0 record is a valid 0.6.0 record. An assembly type can state which values its variables may take:
+
+- A parameter's `range`: `lower`, `upper` and `increment`, each a quantity, as IFC's bounded property value and IEC 61360's MIN and MAX. The parameter's `numericValue` is the set point. Both bounds are inclusive and an absent bound is open. The schema refuses a range with neither bound, an increment without `lower`, a bound without its unit, and any other property.
+- A bend's `ranges`: a range on any of its fields, keyed `straightBefore`, `rotation`, `angle` or `centerlineRadius`; the bend field's quantity is the set point.
+- A part line's `allowedParts`: two or more part records, each named once, of which the line's `materialDefinitionId` is one, the set point.
+- The rules a schema cannot state (units, bound order, set point within the bounds, the increment's step in decimal, a range and `allowedParts` read only on an assembly type, the set point a member of `allowedParts`) are stated in the README and the aspect model, and the check proves them on seeded defects.
+- The bend list's description states that a bend's position counts from 1.
+
+The README states how a specification limit renders into absolute bounds: a deviation (`definedAsLimit` false) as the nominal plus its `min` and its `max`, in decimal, at the definition's version; a deviation whose target states no nominal does not render. It states that a bend target's index counts from 1. `specification-limit`'s files are unchanged.
+
+New examples, every figure in them sample data: a panel bay type whose width is 600 mm or 1200 mm and whose height is cut to order, a conduit kick type whose angle and straight are ranged, and a cut border cross tee type filled from a 2 ft or a 4 ft stock tee. Every earlier assembly-record example is also checked against 0.6.0.
+
 ## 0.7.0
 
 `specification-limit` 0.2.0, additive: every 0.1.0 record is a valid 0.2.0 record. A limit can name every value of a bend:

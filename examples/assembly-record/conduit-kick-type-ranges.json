@@ -1,0 +1,118 @@
+{
+  "materialDefinitionId": "https://id.example.org/assemblies/conduit-kick-emt-1in",
+  "identity": {
+    "assetKind": "Type"
+  },
+  "classification": [
+    {
+      "system": "ifc",
+      "code": "IfcCableCarrierSegmentCONDUITSEGMENT",
+      "version": "4.3",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCableCarrierSegmentCONDUITSEGMENT",
+      "licence": "cc-by-nd-4.0",
+      "resolution": "VERIFIED",
+      "resolvedVia": "bsdd-api Class/v1",
+      "observedAt": "2026-11-16",
+      "synthetic": false,
+      "label": "IFC 4.3's predefined type for conduit"
+    }
+  ],
+  "assemblyAttributes": [
+    {
+      "propertyUri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ObjectType",
+      "propertySet": "Attributes",
+      "dataType": "String",
+      "textValue": "KICK",
+      "basis": {
+        "kind": "default",
+        "source": "Bill Bamford, 'Bending conduit / tubing using hand benders', Jan 2012 (https://www.mikeholt.com/documents/freestuff/Hand_bending_conduit_and_tubing_by_Bill_Bamford.pdf): 'Kick -- A bend in the raceway, usually less than a 45 degree angle'"
+      }
+    }
+  ],
+  "hasPart": [
+    {
+      "materialDefinitionId": "https://id.example.org/parts/emt-1in",
+      "requirementId": "MAT-1",
+      "bulkCount": false,
+      "quantity": 1,
+      "uom": "EA",
+      "basis": {
+        "kind": "default",
+        "source": "JO-EXAMPLE-003"
+      },
+      "occurrences": [
+        {
+          "occurrenceId": "S1",
+          "placement": {
+            "location": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "refDirection": [
+              1,
+              0,
+              0
+            ],
+            "unit": "INH"
+          },
+          "bends": {
+            "bendList": [
+              {
+                "rotation": {
+                  "value": 0,
+                  "uom": "DD"
+                },
+                "angle": {
+                  "value": 30,
+                  "uom": "DD"
+                },
+                "centerlineRadius": {
+                  "value": 5.75,
+                  "uom": "INH"
+                },
+                "ranges": {
+                  "angle": {
+                    "lower": {
+                      "value": 5,
+                      "uom": "DD"
+                    },
+                    "upper": {
+                      "value": 45,
+                      "uom": "DD"
+                    }
+                  },
+                  "straightBefore": {
+                    "lower": {
+                      "value": 6,
+                      "uom": "INH"
+                    }
+                  }
+                }
+              }
+            ],
+            "basis": {
+              "kind": "default",
+              "source": "Angle: Bill Bamford, 'Bending conduit / tubing using hand benders', Jan 2012 (https://www.mikeholt.com/documents/freestuff/Hand_bending_conduit_and_tubing_by_Bill_Bamford.pdf), a kick of 30 degrees as the guide's example. Radius: NFPA 70, National Electrical Code, 2017 edition, Chapter 9 Table 2 'Radius of Conduit and Tubing Bends', one shot and full shoe benders: 1 in trade size, 5-3/4 in. The ranges are sample data for this example, illustrative only, and not a recommendation: an angle from 5 to 45 degrees, and a straight before the bend of at least 6 in with no upper bound. The type states no straight; a piece adds it."
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "authoredAt": "2026-12-10",
+    "authoredBy": "Open Assemblies example",
+    "illustrative": true,
+    "sources": [
+      "Bill Bamford, 'Bending conduit / tubing using hand benders', Jan 2012 (https://www.mikeholt.com/documents/freestuff/Hand_bending_conduit_and_tubing_by_Bill_Bamford.pdf)",
+      "NFPA 70, National Electrical Code, 2017 edition, Chapter 9 Table 2 'Radius of Conduit and Tubing Bends', one shot and full shoe benders: 1 in trade size, 5-3/4 in",
+      "bend field ranges (0.6.0): sample data"
+    ]
+  }
+}
