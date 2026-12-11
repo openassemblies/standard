@@ -13,6 +13,30 @@
       "schema": "assembly-record/0.4.0/assembly-record.schema.json"
     },
     {
+      "example": "examples/assembly-record/panel-bay-type-ranges.json",
+      "schema": "assembly-record/0.6.0/assembly-record.schema.json"
+    },
+    {
+      "example": "examples/assembly-record/conduit-kick-type-ranges.json",
+      "schema": "assembly-record/0.6.0/assembly-record.schema.json"
+    },
+    {
+      "example": "examples/assembly-record/cut-border-tee-type-parts.json",
+      "schema": "assembly-record/0.6.0/assembly-record.schema.json"
+    },
+    {
+      "example": "examples/assembly-record/trapeze-hanger-001.json",
+      "schema": "assembly-record/0.6.0/assembly-record.schema.json"
+    },
+    {
+      "example": "examples/assembly-record/conduit-offset-emt-1in.json",
+      "schema": "assembly-record/0.6.0/assembly-record.schema.json"
+    },
+    {
+      "example": "examples/assembly-record/partition-1hr-steel-stud-type-x.json",
+      "schema": "assembly-record/0.6.0/assembly-record.schema.json"
+    },
+    {
       "example": "examples/specification-limit/trapeze-hanger-001-limits.json",
       "schema": "specification-limit/0.1.0/specification-limit.schema.json"
     },

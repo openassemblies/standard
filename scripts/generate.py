@@ -54,6 +54,13 @@ ROOT = ""
 BEFORE_OR_AFTER = {"anyOf": [{"required": ["before"]}, {"required": ["after"]}]}
 MAX_OR_MIN = {"anyOf": [{"required": ["max"]}, {"required": ["min"]}]}
 RULES = {
+    # A range states lower, upper or both, and an increment only with its step base, lower (0.6.0).
+    "assembly-record": {
+        "ValueRangeCharacteristic": {
+            "anyOf": [{"required": ["lower"]}, {"required": ["upper"]}],
+            "dependencies": {"increment": ["lower"]},
+        },
+    },
     "specification-limit": {
         "Limit": MAX_OR_MIN,
         "TargetCharacteristic": {"oneOf": [{"required": ["propertyUri"]}, {"required": ["bend"]}]},

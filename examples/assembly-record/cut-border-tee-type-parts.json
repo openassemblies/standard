@@ -1,0 +1,45 @@
+{
+  "materialDefinitionId": "https://id.example.org/assemblies/cut-border-cross-tee",
+  "identity": {
+    "assetKind": "Type"
+  },
+  "classification": [
+    {
+      "system": "ifc",
+      "code": "IfcElementAssembly",
+      "version": "4.3",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcElementAssembly",
+      "licence": "cc-by-nd-4.0",
+      "resolution": "VERIFIED",
+      "resolvedVia": "bsdd-api Class/v1",
+      "observedAt": "2026-10-29",
+      "synthetic": false,
+      "label": "USERDEFINED, ObjectType CROSS_TEE: a suspended ceiling grid cross tee cut at the border"
+    }
+  ],
+  "hasPart": [
+    {
+      "materialDefinitionId": "https://id.example.org/parts/steel-grid-cross-tee-4ft",
+      "requirementId": "MAT-1",
+      "bulkCount": false,
+      "quantity": 1,
+      "uom": "EA",
+      "basis": {
+        "kind": "default",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published design or catalogue, and not a recommendation. The type is cut from a 2 ft or a 4 ft stock cross tee; it states the 4 ft tee as its set point, and both as the part records the line may be filled with."
+      },
+      "allowedParts": [
+        "https://id.example.org/parts/steel-grid-cross-tee-2ft",
+        "https://id.example.org/parts/steel-grid-cross-tee-4ft"
+      ]
+    }
+  ],
+  "provenance": {
+    "authoredAt": "2026-12-10",
+    "authoredBy": "Open Assemblies example",
+    "illustrative": true,
+    "sources": [
+      "allowed parts (0.6.0): a choice among part records on one part line; every figure is sample data"
+    ]
+  }
+}

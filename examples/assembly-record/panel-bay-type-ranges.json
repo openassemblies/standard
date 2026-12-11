@@ -1,0 +1,149 @@
+{
+  "materialDefinitionId": "https://id.example.org/assemblies/panel-bay",
+  "identity": {
+    "assetKind": "Type"
+  },
+  "classification": [
+    {
+      "system": "ifc",
+      "code": "IfcElementAssembly",
+      "version": "4.3",
+      "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcElementAssembly",
+      "licence": "cc-by-nd-4.0",
+      "resolution": "VERIFIED",
+      "resolvedVia": "bsdd-api Class/v1",
+      "observedAt": "2026-10-29",
+      "synthetic": false,
+      "label": "USERDEFINED, ObjectType PANEL_BAY: a framed infill panel bay"
+    }
+  ],
+  "hasPart": [
+    {
+      "materialDefinitionId": "https://id.example.org/parts/slotted-aluminium-track-40x10",
+      "requirementId": "MAT-1",
+      "bulkCount": false,
+      "quantity": 1,
+      "uom": "EA",
+      "basis": {
+        "kind": "default",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published design or catalogue, and not a recommendation."
+      },
+      "occurrences": [
+        {
+          "occurrenceId": "T1",
+          "placement": {
+            "location": [
+              0,
+              0,
+              0
+            ],
+            "axis": [
+              1,
+              0,
+              0
+            ],
+            "refDirection": [
+              0,
+              0,
+              1
+            ],
+            "unit": "MMT"
+          },
+          "parameters": [
+            {
+              "propertyUri": "https://identifier.buildingsmart.org/uri/etim/etim/10.1/prop/EF001438",
+              "propertyCode": "EF001438",
+              "name": "track cut length (the bay's width)",
+              "dataType": "Real",
+              "numericValue": 600,
+              "unit": "MMT",
+              "basis": {
+                "kind": "default",
+                "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published design or catalogue, and not a recommendation. The bay is made in two widths, 600 mm and 1200 mm, and in no width between: the type states 600 mm as its set point and the range 600 to 1200 mm in steps of 600 mm, which admits exactly 600 and 1200 mm."
+              },
+              "range": {
+                "lower": {
+                  "value": 600,
+                  "uom": "MMT"
+                },
+                "upper": {
+                  "value": 1200,
+                  "uom": "MMT"
+                },
+                "increment": {
+                  "value": 600,
+                  "uom": "MMT"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "materialDefinitionId": "https://id.example.org/parts/twin-wall-polycarbonate-8mm",
+      "requirementId": "MAT-2",
+      "bulkCount": false,
+      "quantity": 1,
+      "uom": "EA",
+      "basis": {
+        "kind": "default",
+        "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published design or catalogue, and not a recommendation."
+      },
+      "occurrences": [
+        {
+          "occurrenceId": "P1",
+          "placement": {
+            "location": [
+              0,
+              0,
+              10
+            ],
+            "axis": [
+              0,
+              0,
+              1
+            ],
+            "refDirection": [
+              1,
+              0,
+              0
+            ],
+            "unit": "MMT"
+          },
+          "parameters": [
+            {
+              "propertyUri": "https://identifier.buildingsmart.org/uri/etim/etim/10.1/prop/EF001438",
+              "propertyCode": "EF001438",
+              "name": "panel cut length (the bay's height)",
+              "dataType": "Real",
+              "unit": "MMT",
+              "basis": {
+                "kind": "default",
+                "source": "Sample data for this example, illustrative only: chosen to show the record's shape, taken from no published design or catalogue, and not a recommendation. The panel's height is cut to order: the type states no height, only the range 900 to 2400 mm, with no step."
+              },
+              "range": {
+                "lower": {
+                  "value": 900,
+                  "uom": "MMT"
+                },
+                "upper": {
+                  "value": 2400,
+                  "uom": "MMT"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "authoredAt": "2026-12-10",
+    "authoredBy": "Open Assemblies example",
+    "illustrative": true,
+    "sources": [
+      "range (0.6.0): a variable of the type stated as its set point and its allowed values; every figure is sample data"
+    ]
+  }
+}
